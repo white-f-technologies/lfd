@@ -23,6 +23,7 @@ const PortfolioAdmin = lazy(() => import('./pages/admin/PortfolioAdmin'));
 const MediaLibrary = lazy(() => import('./pages/admin/MediaLibrary'));
 const EnquiriesAdmin = lazy(() => import('./pages/admin/EnquiriesAdmin'));
 const TestimonialsAdmin = lazy(() => import('./pages/admin/TestimonialsAdmin'));
+const TeamAdmin = lazy(() => import('./pages/admin/TeamAdmin'));
 const SettingsAdmin = lazy(() => import('./pages/admin/SettingsAdmin'));
 const AdminsAdmin = lazy(() => import('./pages/admin/AdminsAdmin'));
 
@@ -73,6 +74,7 @@ export default function App() {
             <Route path="media" element={<MediaLibrary />} />
             <Route path="enquiries" element={<EnquiriesAdmin />} />
             <Route path="testimonials" element={<TestimonialsAdmin />} />
+          <Route path="team" element={<TeamAdmin />} />
             <Route path="settings" element={<SettingsAdmin />} />
             <Route path="admins" element={<ProtectedRoute requireSuperAdmin />}>
               <Route index element={<AdminsAdmin />} />

@@ -121,6 +121,7 @@ export function seedState(): CmsState {
   return {
     settings: { ...DEFAULT_SETTINGS },
     heroSlides: DEFAULT_HERO_SLIDES.map(s => ({ ...s })),
+    teamMembers: [], // real people are added from the dashboard; never invented
     pages: [
       {
         id: homePageId, slug: 'home', title: 'Homepage',
@@ -159,10 +160,12 @@ export function seedState(): CmsState {
       { id: uid('sec'), page_id: homePageId, section_key: 'featured_projects', heading: 'Featured Projects', description: 'Selected work from our portfolio.', image_url: '', content: '', display_order: 4, is_visible: true },
       { id: uid('sec'), page_id: homePageId, section_key: 'why_choose_us', heading: 'Why Choose Us', description: '', image_url: '', content: 'Practical technology solutions|Customer-focused services|Professional creativity|Reliable technical support|Solutions designed around business needs', display_order: 5, is_visible: true },
       { id: uid('sec'), page_id: homePageId, section_key: 'testimonials', heading: 'What Our Customers Say', description: '', image_url: '', content: '', display_order: 6, is_visible: true },
-      { id: uid('sec'), page_id: homePageId, section_key: 'cta', heading: "Let's Build Something Great Together", description: "Tell us about your project or challenge, we'll help you find a practical digital solution.", image_url: '', content: '', display_order: 7, is_visible: true },
+      { id: uid('sec'), page_id: homePageId, section_key: 'team', heading: 'Meet Our Team', description: 'The people behind LFD Technologies.', image_url: '', content: '', display_order: 7, is_visible: true },
+      { id: uid('sec'), page_id: homePageId, section_key: 'cta', heading: "Let's Build Something Great Together", description: "Tell us about your project or challenge, we'll help you find a practical digital solution.", image_url: '', content: '', display_order: 8, is_visible: true },
       { id: uid('sec'), page_id: aboutPageId, section_key: 'mission', heading: 'Our Mission', description: 'To deliver practical, reliable and creative digital solutions that help individuals, businesses and organisations in Kasese and beyond achieve more through technology.', image_url: '', content: '', display_order: 1, is_visible: true },
       { id: uid('sec'), page_id: aboutPageId, section_key: 'vision', heading: 'Our Vision', description: 'To be a trusted technology partner, known for practical solutions, professional creativity and reliable support.', image_url: '', content: '', display_order: 2, is_visible: true },
       { id: uid('sec'), page_id: aboutPageId, section_key: 'values', heading: 'Our Core Values', description: '', image_url: '', content: 'Professionalism|Reliability|Creativity|Customer Focus|Practical Problem-Solving|Integrity', display_order: 3, is_visible: true },
+      { id: uid('sec'), page_id: aboutPageId, section_key: 'team', heading: 'Meet Our Team', description: 'The people behind LFD Technologies.', image_url: '', content: '', display_order: 4, is_visible: true },
     ],
     services,
     projects,

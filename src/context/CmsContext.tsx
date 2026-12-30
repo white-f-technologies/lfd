@@ -12,6 +12,7 @@ function loadLocal(): CmsState {
       const parsed = JSON.parse(raw) as CmsState;
       if (parsed.services && parsed.projects && parsed.settings) {
         if (!Array.isArray(parsed.heroSlides)) parsed.heroSlides = [];
+        if (!Array.isArray(parsed.teamMembers)) parsed.teamMembers = [];
         return parsed;
       }
     }
@@ -34,7 +35,7 @@ function saveLocal(state: CmsState) {
 async function fetchFromSupabase(): Promise<CmsState | null> {
   if (!supabase) return null;
   try {
-    const [settingsRes, heroRes, pagesRes, sectionsRes, servicesRes, projectsRes, imagesRes, testimonialsRes, profilesRes] = await Promise.all([
+    const [settingsRes, heroRes, pagesRes, sectionsRes, servicesRes, projectsRes, imagesRes, testimonialsRes, profilesRes, teamRes] = await Promise.all([
       supabase.from('site_settings').select('*'),
       supabase.from('hero_slides').select('*').order('display_order'),
       supabase.from('pages').select('*'),
@@ -44,6 +45,7 @@ async function fetchFromSupabase(): Promise<CmsState | null> {
       supabase.from('portfolio_images').select('*').order('display_order'),
       supabase.from('testimonials').select('*').order('created_at', { ascending: false }),
       supabase.from('profiles').select('*').order('created_at'),
+      supabase.from('team_members').select('*').order('display_order'),
     ]);
     if (settingsRes.error || servicesRes.error || projectsRes.error) return null;
     const fallback = seedState();
@@ -53,6 +55,7 @@ async function fetchFromSupabase(): Promise<CmsState | null> {
       ...fallback,
       settings: { ...fallback.settings, ...(settings as any) },
       heroSlides: (heroRes.data?.length ? heroRes.data : fallback.heroSlides) as any,
+      teamMembers: (teamRes.data ?? []) as any,
       pages: (pagesRes.data?.length ? pagesRes.data : fallback.pages) as any,
       sections: (sectionsRes.data?.length ? sectionsRes.data : fallback.sections) as any,
       services: (servicesRes.data ?? []) as any,

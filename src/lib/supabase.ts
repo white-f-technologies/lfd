@@ -9,4 +9,4 @@ export const supabase: SupabaseClient | null = isSupabaseConfigured
   ? createClient(url!, anonKey!, { auth: { persistSession: true, autoRefreshToken: true } })
   : null;
 
-export const STORAGE_BUCKETS = ['site-assets', 'service-images', 'portfolio-images', 'testimonial-images'] as const;
+export const STORAGE_BUCKETS = ['site-assets', 'service-images', 'portfolio-images', 'testimonial-images', 'team-images'] as const;

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Target, Eye, Award, CheckCircle2 } from 'lucide-react';
 import { useCms, sectionOf } from '../../context/CmsContext';
 import { SectionHeading } from '../../components/public/cards';
+import TeamSection, { publishedTeam } from '../../components/public/TeamSection';
 
 const VALUE_ICONS = [Award, CheckCircle2, Target];
 
@@ -15,6 +16,8 @@ export default function About() {
   const values = (valuesSec?.content || 'Professionalism|Reliability|Creativity|Customer Focus|Practical Problem-Solving|Integrity')
     .split('|').map(x => x.trim()).filter(Boolean);
   const capabilities = data.services.filter(x => x.is_published).slice(0, 9);
+  const teamSec = sectionOf(data, 'about', 'team');
+  const teamMembers = publishedTeam(data.teamMembers ?? []);
   const paragraphs = (page?.content || '').split(/\n\n+/).filter(Boolean);
 
   return (
@@ -88,6 +91,14 @@ export default function About() {
                 );
               })}
             </div>
+          </div>
+        </section>
+      )}
+
+      {teamSec?.is_visible !== false && teamMembers.length > 0 && (
+        <section className="bg-white">
+          <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+            <TeamSection members={teamMembers} heading={teamSec?.heading || 'Meet Our Team'} description={teamSec?.description} />
           </div>
         </section>
       )}

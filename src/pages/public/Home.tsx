@@ -4,6 +4,7 @@ import { useCms, sectionOf } from '../../context/CmsContext';
 import { ServiceCard, ProjectCard, SectionHeading } from '../../components/public/cards';
 import HeroSlider from '../../components/public/HeroSlider';
 import Reveal from '../../components/public/Reveal';
+import TeamSection, { publishedTeam } from '../../components/public/TeamSection';
 import { whatsappLink } from '../../lib/utils';
 
 const WHY_ICONS = [MonitorSmartphone, HeartHandshake, Lightbulb, Headset, ShieldCheck];
@@ -18,6 +19,8 @@ export default function Home() {
   const whySec = sectionOf(data, 'home', 'why_choose_us');
   const testSec = sectionOf(data, 'home', 'testimonials');
   const ctaSec = sectionOf(data, 'home', 'cta');
+  const teamSec = sectionOf(data, 'home', 'team');
+  const teamMembers = publishedTeam(data.teamMembers ?? []);
 
   const featuredServices = data.services.filter(x => x.is_published && x.is_featured).slice(0, 6);
   const servicesToShow = featuredServices.length ? featuredServices : data.services.filter(x => x.is_published).slice(0, 6);
@@ -179,6 +182,15 @@ export default function Home() {
                 );
               })}
             </div>
+          </div>
+        </section>
+      )}
+
+      {/* TEAM */}
+      {teamSec?.is_visible !== false && teamMembers.length > 0 && (
+        <section className="bg-white">
+          <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+            <TeamSection members={teamMembers} heading={teamSec?.heading || 'Meet Our Team'} description={teamSec?.description} />
           </div>
         </section>
       )}

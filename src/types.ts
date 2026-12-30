@@ -141,6 +141,24 @@ export interface ActivityLog {
   created_at?: string;
 }
 
+export interface TeamMember {
+  id: string;
+  full_name: string;
+  role: string;
+  bio: string;
+  photo_url: string;
+  email: string;
+  phone: string;
+  facebook_url: string;
+  instagram_url: string;
+  twitter_url: string;
+  linkedin_url: string;
+  display_order: number;
+  is_published: boolean;
+  created_at?: string;
+  updated_at?: string;
+}
+
 export interface HeroSlide {
   id: string;
   title: string;
@@ -170,6 +188,7 @@ export interface MediaItem {
 export interface CmsState {
   settings: SiteSettings;
   heroSlides: HeroSlide[];
+  teamMembers: TeamMember[];
   pages: PageRecord[];
   sections: PageSection[];
   services: Service[];

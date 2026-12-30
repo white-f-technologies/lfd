@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard, FileText, Briefcase, FolderKanban, Image as ImageIcon, Mail,
-  MessageSquareQuote, Settings, ShieldCheck, LogOut, Menu, X, ExternalLink, ChevronLeft, ChevronRight, GalleryHorizontal,
+  MessageSquareQuote, Settings, ShieldCheck, LogOut, Menu, X, ExternalLink, ChevronLeft, ChevronRight, GalleryHorizontal, Users,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useCms } from '../../context/CmsContext';
@@ -52,6 +52,7 @@ export default function AdminLayout() {
     { to: '/admin/media', label: 'Media Library', Icon: ImageIcon },
     { to: '/admin/enquiries', label: 'Enquiries', Icon: Mail, badge: newEnquiries || undefined },
     { to: '/admin/testimonials', label: 'Testimonials', Icon: MessageSquareQuote },
+    { to: '/admin/team', label: 'Team Members', Icon: Users },
     { to: '/admin/settings', label: 'Website Settings', Icon: Settings },
     ...(isSuperAdmin ? [{ to: '/admin/admins', label: 'Administrators', Icon: ShieldCheck }] : []),
   ];

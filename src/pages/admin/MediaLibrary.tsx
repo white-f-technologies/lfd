@@ -27,6 +27,7 @@ export default function MediaLibrary() {
     data.projects.forEach(p => add(p.thumbnail_url));
     data.projectImages.forEach(i => add(i.image_url));
     data.testimonials.forEach(t => add(t.image_url));
+    (data.teamMembers ?? []).forEach(m => add(m.photo_url));
     data.sections.forEach(s => add(s.image_url));
     return urls;
   }, [data]);
