@@ -1,0 +1,69 @@
+import { supabase } from './supabase';
+
+export function formatDate(iso?: string) {
+  if (!iso) return '-';
+  try {
+    return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  } catch { return '-'; }
+}
+
+export function formatDateTime(iso?: string) {
+  if (!iso) return '-';
+  try {
+    return new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  } catch { return '-'; }
+}
+
+export function whatsappLink(number: string, message?: string) {
+  const clean = (number || '').replace(/[^0-9]/g, '') || '256700000000';
+  const text = message ? `?text=${encodeURIComponent(message)}` : '';
+  return `https://wa.me/${clean}${text}`;
+}
+
+/**
+ * Upload an image. Uses Supabase Storage when configured, otherwise a
+ * data-URL (local demo mode). Validates type + size (max 5 MB).
+ * Returns the public URL to store in the database record.
+ */
+export async function uploadImage(file: File, bucket = 'site-assets'): Promise<string> {
+  // SVG is intentionally excluded: uploaded SVGs can carry embedded script
+  // (stored-XSS risk). Raster formats only.
+  const allowed = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+  const allowedExts = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
+  const ext = file.name.split('.').pop()?.toLowerCase();
+  if (!allowed.includes(file.type) || !ext || !allowedExts.includes(ext)) {
+    throw new Error('Please choose an image file (JPG, PNG, WebP or GIF).');
+  }
+  if (file.size > 5 * 1024 * 1024) throw new Error('Image is larger than 5 MB. Please choose a smaller image.');
+
+  if (supabase) {
+    const ext = file.name.split('.').pop()?.toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
+    const path = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+    const { error } = await supabase.storage.from(bucket).upload(path, file, { upsert: false, contentType: file.type });
+    if (error) throw new Error(error.message);
+    const { data } = supabase.storage.from(bucket).getPublicUrl(path);
+    return data.publicUrl;
+  }
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(new Error('Could not read that file.'));
+    reader.readAsDataURL(file);
+  });
+}
+
+/** Point the browser tab favicon at the administrator-uploaded icon, if any. */
+export function applyFavicon(url?: string) {
+  if (!url) return;
+  let link = document.head.querySelector<HTMLLinkElement>('link[rel="icon"]');
+  if (!link) {
+    link = document.createElement('link');
+    link.rel = 'icon';
+    document.head.appendChild(link);
+  }
+  link.href = url;
+}
+
+export function initials(name: string) {
+  return (name || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0]?.toUpperCase()).join('') || '?';
+}
