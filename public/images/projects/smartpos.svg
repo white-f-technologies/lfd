@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="SmartPOS">
+<rect width="800" height="520" fill="none"/>
+<path d="M270 120 h70 l28 140 h190 l30 -95 H345" fill="none" stroke="#0F2A44" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="390" cy="315" r="24" fill="#0F2A44"/><circle cx="520" cy="315" r="24" fill="#F58A1F"/>
+<rect x="250" y="128" width="58" height="13" rx="6" fill="#F58A1F"/><rect x="242" y="152" width="42" height="13" rx="6" fill="#2396D4"/>
+<text x="400" y="405" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="800" fill="#0F2A44"><tspan fill="#0F2A44">Smart</tspan><tspan fill="#F58A1F">POS</tspan></text>
+<text x="400" y="452" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="600" letter-spacing="4" fill="#64748B">POINT OF SALE SYSTEM</text>
+</svg>

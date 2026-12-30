@@ -29,7 +29,14 @@ export default function ProjectDetail() {
             <span className="badge bg-white/10 text-brand-100 ring-1 ring-white/20">{project.category}</span>
             {project.is_featured && <span className="badge bg-accent-500 text-white">Featured Project</span>}
           </div>
-          <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">{project.title}</h1>
+          <div className="mt-4 flex flex-wrap items-center gap-4">
+            {project.logo_url && (
+              <span className="flex items-center justify-center rounded-2xl bg-white px-4 py-2.5 shadow-card">
+                <img src={project.logo_url} alt={`${project.title} logo`} className="h-14 w-auto max-w-[220px] object-contain" />
+              </span>
+            )}
+            <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">{project.title}</h1>
+          </div>
           <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-slate-300">{project.description}</p>
           {project.live_url && (
             <a href={project.live_url} target="_blank" rel="noopener noreferrer" className="btn-accent mt-7">
@@ -72,10 +79,13 @@ export default function ProjectDetail() {
               {features.length > 0 && (
                 <div>
                   <h2 className="text-xl font-extrabold text-navy">Main Features</h2>
-                  <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                  <ul className="mt-4 grid gap-4 sm:grid-cols-2">
                     {features.map((f, i) => (
-                      <li key={i} className="flex gap-2.5 text-sm leading-relaxed text-slate-700">
-                        <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-brand-500" /> <span>{f}</span>
+                      <li key={i} className="card flex items-start gap-3 p-4 transition hover:shadow-lift">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-600">
+                          <CheckCircle2 className="h-5 w-5" />
+                        </span>
+                        <span className="pt-1.5 text-sm font-medium leading-relaxed text-navy">{f}</span>
                       </li>
                     ))}
                   </ul>

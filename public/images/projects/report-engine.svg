@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Report Engine">
+<rect width="800" height="520" fill="none"/>
+<path d="M330 60 h120 l55 55 v205 a14 14 0 0 1 -14 14 H330 a14 14 0 0 1 -14 -14 V74 a14 14 0 0 1 14 -14z" fill="#ffffff" stroke="#0F2A44" stroke-width="14"/>
+<path d="M450 60 v55 h55" fill="none" stroke="#0F2A44" stroke-width="14" stroke-linejoin="round"/>
+<rect x="350" y="230" width="22" height="62" rx="5" fill="#2396D4"/><rect x="388" y="195" width="22" height="97" rx="5" fill="#F58A1F"/><rect x="426" y="162" width="22" height="130" rx="5" fill="#0F2A44"/>
+<rect x="350" y="140" width="95" height="11" rx="5" fill="#CBD5E1"/>
+<text x="400" y="405" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="800" fill="#0F2A44"><tspan fill="#2396D4">Report</tspan><tspan fill="#0F2A44"> Engine</tspan></text>
+<text x="400" y="452" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="600" letter-spacing="4" fill="#64748B">SCHOOL REPORTING SOLUTION</text>
+</svg>

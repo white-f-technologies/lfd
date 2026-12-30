@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="PharmCare Portal">
+<rect width="800" height="520" fill="none"/>
+<rect x="315" y="55" width="170" height="170" rx="42" fill="#10B981"/>
+<path d="M400 105 V175 M365 140 H435" stroke="#ffffff" stroke-width="30" stroke-linecap="round"/>
+<circle cx="492" cy="78" r="16" fill="#F58A1F"/>
+<text x="400" y="405" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="800" fill="#0F2A44"><tspan fill="#059669">Pharm</tspan><tspan fill="#0F2A44">Care</tspan> Portal</text>
+<text x="400" y="452" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="600" letter-spacing="4" fill="#64748B">PHARMACY MANAGEMENT SYSTEM</text>
+</svg>

@@ -87,6 +87,7 @@ export interface PortfolioProject {
   features: string;
   category: string;
   live_url: string;
+  logo_url: string;
   thumbnail_url: string;
   technologies: string;
   is_featured: boolean;

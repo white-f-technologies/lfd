@@ -12,7 +12,7 @@ const CATEGORY_OPTIONS = PROJECT_CATEGORIES.filter(c => c !== 'All Projects');
 
 const emptyForm = (): PortfolioProject => ({
   id: '', title: '', slug: '', description: '', detailed_description: '', problem: '', features: '',
-  category: 'Web Development', live_url: '', thumbnail_url: '', technologies: '',
+  category: 'Web Development', live_url: '', logo_url: '', thumbnail_url: '', technologies: '',
   is_featured: false, is_published: true, display_order: 1,
 });
 
@@ -50,6 +50,9 @@ export default function PortfolioAdmin() {
     setSlugTouched(true);
     setModalOpen(true);
   }
+  const featureLines = editing?.features ? editing.features.split('\n') : [''];
+  const setFeatureLines = (lines: string[]) => patch({ features: lines.join('\n') });
+
   function patch(p: Partial<PortfolioProject>) {
     if (!editing) return;
     const next = { ...editing, ...p };
@@ -91,7 +94,7 @@ export default function PortfolioAdmin() {
     await persistToSupabase('portfolio_projects', {
       id: record.id, title: record.title, slug: record.slug, description: record.description,
       detailed_description: record.detailed_description, problem: record.problem || null, features: record.features || null,
-      category: record.category, live_url: record.live_url || null, thumbnail_url: record.thumbnail_url || null,
+      category: record.category, live_url: record.live_url || null, logo_url: record.logo_url || null, thumbnail_url: record.thumbnail_url || null,
       technologies: record.technologies || null, is_featured: record.is_featured, is_published: record.is_published,
       display_order: record.display_order,
     });
@@ -164,9 +167,11 @@ export default function PortfolioAdmin() {
         <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {projects.map(project => (
             <article key={project.id} className="card flex flex-col overflow-hidden">
-              {project.thumbnail_url
-                ? <img src={project.thumbnail_url} alt={`${project.title} thumbnail`} className="h-44 w-full object-cover" />
-                : <div className="flex h-44 items-center justify-center bg-brand-50 text-center"><span className="px-4 text-xs font-semibold uppercase tracking-wide text-brand-600">{project.title}, no screenshot yet</span></div>}
+              {project.logo_url || project.thumbnail_url
+                ? <div className="flex h-44 items-center justify-center bg-brand-50 p-4">
+                    <img src={project.logo_url || project.thumbnail_url} alt={`${project.title} logo`} className="max-h-full w-auto max-w-full object-contain" />
+                  </div>
+                : <div className="flex h-44 items-center justify-center bg-brand-50 text-center"><span className="px-4 text-xs font-semibold uppercase tracking-wide text-brand-600">{project.title}, no logo or screenshot yet</span></div>}
               <div className="flex flex-1 flex-col p-5">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="badge bg-brand-50 text-brand-700">{project.category}</span>
@@ -222,9 +227,25 @@ export default function PortfolioAdmin() {
             <Field label="Problem the Project Addresses (optional)">
               <textarea className="input min-h-[80px]" value={editing.problem} onChange={e => patch({ problem: e.target.value })} placeholder="Only include verified information about this project." />
             </Field>
-            <Field label="Main Features (one per line, optional)" hint="Only list features that genuinely exist in the project.">
-              <textarea className="input min-h-[90px]" value={editing.features} onChange={e => patch({ features: e.target.value })} placeholder={"Feature one\nFeature two"} />
-            </Field>
+            <div>
+              <span className="label">Main Features</span>
+              <p className="mb-2 text-xs text-slate-400">One row per feature shown on the project page. Only list features that genuinely exist in the project.</p>
+              <div className="space-y-2">
+                {featureLines.map((line, i) => (
+                  <div key={i} className="flex items-center gap-2">
+                    <input className="input flex-1" value={line} placeholder={`Feature ${i + 1}`}
+                      onChange={e => { const next = [...featureLines]; next[i] = e.target.value; setFeatureLines(next); }} />
+                    <button type="button" aria-label={`Remove feature ${i + 1}`}
+                      onClick={() => setFeatureLines(featureLines.filter((_, j) => j !== i))}
+                      className="rounded-lg p-2 text-red-600 hover:bg-red-50 disabled:opacity-30" disabled={featureLines.length === 1}>
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+              <button type="button" onClick={() => setFeatureLines([...featureLines, ''])}
+                className="btn-outline btn-sm mt-2.5"><Plus className="h-3.5 w-3.5" /> Add Feature</button>
+            </div>
             <div className="grid gap-5 sm:grid-cols-2">
               <Field label="Live Project URL">
                 <input className="input" value={editing.live_url} onChange={e => patch({ live_url: e.target.value })} placeholder="https://…" />
@@ -234,6 +255,8 @@ export default function PortfolioAdmin() {
               </Field>
             </div>
 
+            <ImageUploader label="Project Logo" bucket="portfolio-images" value={editing.logo_url} onChange={url => patch({ logo_url: url })}
+              hint="Custom logo shown on portfolio cards and the project page · transparent PNG/SVG-style artwork without SVG scripts · max 5 MB" />
             <ImageUploader label="Main Thumbnail / Screenshot" bucket="portfolio-images" value={editing.thumbnail_url} onChange={url => patch({ thumbnail_url: url })}
               hint="Actual project screenshot recommended · max 5 MB" />
 

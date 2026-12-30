@@ -56,7 +56,11 @@ export function ServiceCard({ service }: { service: Service }) {
 export function ProjectCard({ project }: { project: PortfolioProject }) {
   return (
     <article className="card group flex flex-col overflow-hidden transition hover:-translate-y-0.5 hover:shadow-lift">
-      {project.thumbnail_url ? (
+      {project.logo_url ? (
+        <Link to={`/portfolio/${project.slug}`} className="flex h-52 items-center justify-center bg-brand-50 p-6" aria-label={`${project.title} logo`}>
+          <img src={project.logo_url} alt={`${project.title} logo`} width={800} height={520} decoding="async" loading="lazy" className="max-h-full w-auto max-w-full object-contain" />
+        </Link>
+      ) : project.thumbnail_url ? (
         <img src={project.thumbnail_url} alt={`${project.title} screenshot`} width={800} height={600} decoding="async" loading="lazy" className="h-52 w-full object-cover" />
       ) : (
         <Placeholder label={project.title} className="h-52" />

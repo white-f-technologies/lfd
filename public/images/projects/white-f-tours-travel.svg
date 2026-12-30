@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="White F Tours &amp; Travel">
+<rect width="800" height="520" fill="none"/>
+<circle cx="400" cy="185" r="118" fill="none" stroke="#2396D4" stroke-width="16"/>
+<circle cx="400" cy="185" r="96" fill="none" stroke="#2396D4" stroke-width="4" opacity="0.45"/>
+<path d="M400 105 L432 185 L400 265 L368 185 Z" fill="#F58A1F"/>
+<path d="M368 185 L400 195 L432 185" fill="none" stroke="#0F2A44" stroke-width="8" stroke-linejoin="round"/>
+<circle cx="400" cy="185" r="13" fill="#0F2A44"/>
+<path d="M285 300 q115 45 230 0" fill="none" stroke="#F58A1F" stroke-width="10" stroke-linecap="round" stroke-dasharray="1 18"/>
+<text x="400" y="405" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="52" font-weight="800" fill="#0F2A44"><tspan fill="#0F2A44">White F</tspan> <tspan fill="#F58A1F">Tours</tspan></text>
+<text x="400" y="452" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="600" letter-spacing="4" fill="#64748B">TRAVEL &amp; TOURISM</text>
+</svg>
