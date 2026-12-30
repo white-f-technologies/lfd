@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="photography">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1278B3"/><stop offset="1" stop-color="#4FB1E3"/></linearGradient>
+<pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2.2" fill="#ffffff" opacity="0.35"/></pattern>
+</defs>
+<rect width="800" height="600" fill="url(#bg)"/>
+<circle cx="700" cy="60" r="210" fill="#ffffff" opacity="0.10"/>
+<circle cx="760" cy="90" r="130" fill="#ffffff" opacity="0.10"/>
+<circle cx="40" cy="560" r="170" fill="#F58A1F" opacity="0.20"/>
+<rect x="36" y="36" width="220" height="150" fill="url(#dots)"/>
+<rect x="560" y="420" width="210" height="140" fill="url(#dots)"/>
+
+<rect x="215" y="225" width="370" height="230" rx="26" fill="#ffffff"/>
+<rect x="330" y="185" width="140" height="52" rx="12" fill="#ffffff"/>
+<circle cx="400" cy="340" r="86" fill="#0F2A44"/><circle cx="400" cy="340" r="58" fill="#2396D4"/><circle cx="400" cy="340" r="30" fill="#F58A1F"/><circle cx="382" cy="322" r="11" fill="#ffffff" opacity="0.9"/>
+<circle cx="535" cy="262" r="9" fill="#22C55E"/>
+<path d="M240 480 L330 395 L410 465 L470 410 L560 480 Z" fill="#BCE3F5"/>
+</svg>

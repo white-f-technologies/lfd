@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { useCms } from '../../context/CmsContext';
 import { ServiceCard } from '../../components/public/cards';
+import Reveal from '../../components/public/Reveal';
 
 export default function Services() {
   const { data } = useCms();
@@ -23,7 +24,7 @@ export default function Services() {
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
           {services.length ? (
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {services.map(svc => <ServiceCard key={svc.id} service={svc} />)}
+              {services.map((svc, i) => <Reveal key={svc.id} delay={(i % 3) * 70}><ServiceCard service={svc} /></Reveal>)}
             </div>
           ) : (
             <div className="card mx-auto max-w-lg p-10 text-center">

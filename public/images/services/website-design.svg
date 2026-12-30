@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="website-design">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F2A44"/><stop offset="1" stop-color="#1278B3"/></linearGradient>
+<pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2.2" fill="#ffffff" opacity="0.35"/></pattern>
+</defs>
+<rect width="800" height="600" fill="url(#bg)"/>
+<circle cx="700" cy="60" r="210" fill="#ffffff" opacity="0.10"/>
+<circle cx="760" cy="90" r="130" fill="#ffffff" opacity="0.10"/>
+<circle cx="40" cy="560" r="170" fill="#F58A1F" opacity="0.20"/>
+<rect x="36" y="36" width="220" height="150" fill="url(#dots)"/>
+<rect x="560" y="420" width="210" height="140" fill="url(#dots)"/>
+
+<rect x="205" y="150" width="390" height="280" rx="16" fill="#ffffff"/>
+<rect x="205" y="150" width="390" height="46" rx="16" fill="#BCE3F5"/><rect x="205" y="180" width="390" height="16" fill="#BCE3F5"/>
+<circle cx="232" cy="173" r="7" fill="#F58A1F"/><circle cx="256" cy="173" r="7" fill="#2396D4"/><circle cx="280" cy="173" r="7" fill="#0F2A44" opacity="0.35"/>
+<rect x="232" y="222" width="180" height="20" rx="6" fill="#0F2A44"/><rect x="232" y="256" width="300" height="13" rx="6" fill="#BCE3F5"/><rect x="232" y="278" width="260" height="13" rx="6" fill="#BCE3F5"/>
+<rect x="232" y="312" width="110" height="34" rx="8" fill="#F58A1F"/><rect x="356" y="312" width="86" height="34" rx="8" fill="#2396D4"/>
+<rect x="520" y="250" width="95" height="190" rx="14" fill="#0F2A44"/><rect x="532" y="272" width="71" height="120" rx="8" fill="#ffffff"/><circle cx="567" cy="420" r="7" fill="#ffffff"/>
+</svg>

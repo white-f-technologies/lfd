@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="graphics-design">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1278B3"/><stop offset="1" stop-color="#2396D4"/></linearGradient>
+<pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2.2" fill="#ffffff" opacity="0.35"/></pattern>
+</defs>
+<rect width="800" height="600" fill="url(#bg)"/>
+<circle cx="700" cy="60" r="210" fill="#ffffff" opacity="0.10"/>
+<circle cx="760" cy="90" r="130" fill="#ffffff" opacity="0.10"/>
+<circle cx="40" cy="560" r="170" fill="#F58A1F" opacity="0.20"/>
+<rect x="36" y="36" width="220" height="150" fill="url(#dots)"/>
+<rect x="560" y="420" width="210" height="140" fill="url(#dots)"/>
+
+<circle cx="400" cy="285" r="150" fill="#ffffff" opacity="0.16"/>
+<circle cx="330" cy="255" r="62" fill="#F58A1F"/><circle cx="400" cy="230" r="62" fill="#2396D4"/><circle cx="470" cy="255" r="62" fill="#ffffff"/>
+<path d="M400 330 L360 430 L400 405 L440 430 Z" fill="#0F2A44"/>
+<circle cx="400" cy="395" r="9" fill="#F58A1F"/>
+<rect x="250" y="440" width="300" height="18" rx="9" fill="#ffffff" opacity="0.85"/>
+<rect x="295" y="472" width="210" height="14" rx="7" fill="#ffffff" opacity="0.55"/>
+</svg>

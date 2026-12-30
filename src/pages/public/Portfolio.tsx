@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useCms } from '../../context/CmsContext';
 import { ProjectCard } from '../../components/public/cards';
+import Reveal from '../../components/public/Reveal';
 import { PROJECT_CATEGORIES } from '../../types';
 
 export default function Portfolio() {
@@ -43,7 +44,7 @@ export default function Portfolio() {
 
           {filtered.length ? (
             <div className="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {filtered.map(p => <ProjectCard key={p.id} project={p} />)}
+              {filtered.map((p, i) => <Reveal key={p.id} delay={(i % 3) * 70}><ProjectCard project={p} /></Reveal>)}
             </div>
           ) : (
             <div className="card mx-auto mt-10 max-w-lg p-10 text-center">

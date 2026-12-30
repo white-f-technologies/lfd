@@ -2,6 +2,8 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Phone, CheckCircle2, Quote, MonitorSmartphone, ShieldCheck, HeartHandshake, Lightbulb, Headset } from 'lucide-react';
 import { useCms, sectionOf } from '../../context/CmsContext';
 import { ServiceCard, ProjectCard, SectionHeading } from '../../components/public/cards';
+import HeroSlider from '../../components/public/HeroSlider';
+import Reveal from '../../components/public/Reveal';
 import { whatsappLink } from '../../lib/utils';
 
 const WHY_ICONS = [MonitorSmartphone, HeartHandshake, Lightbulb, Headset, ShieldCheck];
@@ -25,10 +27,12 @@ export default function Home() {
   const whyPoints = (whySec?.content || 'Practical technology solutions|Customer-focused services|Professional creativity|Reliable technical support|Solutions designed around business needs')
     .split('|').map(x => x.trim()).filter(Boolean);
   const heroImage = hero?.image_url || s.hero_image_url;
+  const heroSlides = [...(data.heroSlides ?? [])].filter(x => x.is_published).sort((a, b) => a.display_order - b.display_order);
 
   return (
     <>
-      {/* HERO */}
+      {heroSlides.length ? <HeroSlider slides={heroSlides} /> : (<>
+      {/* HERO (fallback when no slides are published) */}
       <section className="relative overflow-hidden bg-navy">
         {heroImage ? (
           <>
@@ -82,6 +86,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      </>)}
 
       {/* FEATURED SERVICES */}
       {svcSec?.is_visible !== false && (
@@ -90,7 +95,7 @@ export default function Home() {
             <SectionHeading title={svcSec?.heading || 'Our Services'} description={svcSec?.description} />
             {servicesToShow.length ? (
               <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {servicesToShow.map(svc => <ServiceCard key={svc.id} service={svc} />)}
+                {servicesToShow.map((svc, i) => <Reveal key={svc.id} delay={i * 70}><ServiceCard service={svc} /></Reveal>)}
               </div>
             ) : (
               <p className="mt-10 text-center text-slate-500">Services will be listed here soon.</p>
@@ -144,7 +149,7 @@ export default function Home() {
             <SectionHeading title={projSec?.heading || 'Featured Projects'} description={projSec?.description} />
             {projectsToShow.length ? (
               <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {projectsToShow.map(p => <ProjectCard key={p.id} project={p} />)}
+                {projectsToShow.map((p, i) => <Reveal key={p.id} delay={i * 90}><ProjectCard project={p} /></Reveal>)}
               </div>
             ) : (
               <p className="mt-10 text-center text-slate-500">Portfolio projects will be showcased here soon.</p>
@@ -165,10 +170,12 @@ export default function Home() {
               {whyPoints.map((point, i) => {
                 const Icon = WHY_ICONS[i % WHY_ICONS.length];
                 return (
-                  <div key={point} className="card p-5 text-center">
-                    <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-brand-500/10 text-brand-600"><Icon className="h-6 w-6" /></span>
-                    <p className="mt-3 text-sm font-bold leading-snug text-navy">{point}</p>
-                  </div>
+                  <Reveal key={point} delay={i * 70}>
+                    <div className="card h-full p-5 text-center">
+                      <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-brand-500/10 text-brand-600"><Icon className="h-6 w-6" /></span>
+                      <p className="mt-3 text-sm font-bold leading-snug text-navy">{point}</p>
+                    </div>
+                  </Reveal>
                 );
               })}
             </div>
@@ -182,8 +189,9 @@ export default function Home() {
           <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
             <SectionHeading title={testSec?.heading || 'What Our Customers Say'} description={testSec?.description} />
             <div className="mt-10 grid gap-6 md:grid-cols-3">
-              {testimonials.map(t => (
-                <figure key={t.id} className="card flex flex-col p-6">
+              {testimonials.map((t, i) => (
+                <Reveal key={t.id} delay={i * 90}>
+                <figure className="card flex h-full flex-col p-6">
                   <Quote className="h-7 w-7 text-accent-500" />
                   <blockquote className="mt-3 flex-1 text-sm leading-relaxed text-slate-700">“{t.testimonial}”</blockquote>
                   <figcaption className="mt-5 flex items-center gap-3 border-t border-slate-100 pt-4">
@@ -198,6 +206,7 @@ export default function Home() {
                     </span>
                   </figcaption>
                 </figure>
+                </Reveal>
               ))}
             </div>
           </div>

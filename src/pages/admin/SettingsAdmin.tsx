@@ -68,7 +68,7 @@ export default function SettingsAdmin() {
           </div>
           <div className="mt-5 grid gap-5 sm:grid-cols-2">
             <ImageUploader label="Company Logo" bucket="site-assets" value={draft.logo_url} onChange={url => patch({ logo_url: url })} hint="Transparent PNG recommended" />
-            <ImageUploader label="Favicon" bucket="site-assets" value={draft.favicon_url} onChange={url => patch({ favicon_url: url })} hint="Square image, e.g. 64×64 PNG/SVG" />
+            <ImageUploader label="Favicon (optional)" bucket="site-assets" value={draft.favicon_url} onChange={url => patch({ favicon_url: url })} hint="Leave empty to use the company logo as the favicon" />
           </div>
           {!locked && <p className="mt-2 text-xs text-slate-400">Leave the logo empty to use the built-in LFD placeholder logo.</p>}
         </section>

@@ -23,7 +23,7 @@ export default function Seo() {
       }
       el.setAttribute('content', value);
     };
-    applyFavicon(data.settings.favicon_url || undefined);
+    applyFavicon(data.settings.logo_url || data.settings.favicon_url || undefined);
     setMeta('name', 'description', desc);
     setMeta('property', 'og:title', title);
     setMeta('property', 'og:description', desc);

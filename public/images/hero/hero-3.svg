@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C2D12"/><stop offset="1" stop-color="#1278B3"/></linearGradient>
+<pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2.4" fill="#ffffff" opacity="0.28"/></pattern></defs>
+<rect width="1600" height="900" fill="url(#bg)"/>
+<rect x="980" y="60" width="560" height="380" fill="url(#dots)"/>
+<circle cx="1380" cy="180" r="340" fill="#ffffff" opacity="0.08"/>
+<circle cx="150" cy="820" r="300" fill="#F58A1F" opacity="0.16"/>
+<polyline points="1000,300 1190,230 1340,380 1460,290 1120,480 1300,540" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.45"/>
+<circle cx="1000" cy="300" r="16" fill="#fff" opacity="0.65"/><circle cx="1190" cy="230" r="20" fill="#2396D4" opacity="0.9"/><circle cx="1340" cy="380" r="14" fill="#fff" opacity="0.65"/><circle cx="1460" cy="290" r="18" fill="#F58A1F" opacity="0.9"/><circle cx="1120" cy="480" r="13" fill="#fff" opacity="0.65"/><circle cx="1300" cy="540" r="20" fill="#fff" opacity="0.9"/>
+<path d="M0 760 Q 400 680 800 750 T 1600 730 L1600 900 L0 900 Z" fill="#0F2A44" opacity="0.35"/>
+<circle cx="1250" cy="620" r="120" fill="none" stroke="#F58A1F" stroke-width="14" opacity="0.8"/>
+<circle cx="1250" cy="620" r="55" fill="#F58A1F" opacity="0.85"/>
+</svg>

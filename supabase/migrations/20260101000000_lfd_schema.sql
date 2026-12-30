@@ -580,6 +580,10 @@ insert into public.portfolio_projects
    'Education Technology', 'https://www.combridgepolytechnic.com/', true, true, 5)
 on conflict (slug) do nothing;
 
+-- Every service ships with a custom image (replaceable from the dashboard)
+update public.services set image_url = '/images/services/' || slug || '.svg'
+where image_url is null or image_url = '';
+
 -- ============================================================================
 -- FIRST SUPER ADMIN (run AFTER creating the Auth user, see README §5)
 -- Replace the placeholders below ONCE, then run this block separately:

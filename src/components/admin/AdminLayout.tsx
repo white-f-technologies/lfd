@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard, FileText, Briefcase, FolderKanban, Image as ImageIcon, Mail,
-  MessageSquareQuote, Settings, ShieldCheck, LogOut, Menu, X, ExternalLink, ChevronLeft, ChevronRight,
+  MessageSquareQuote, Settings, ShieldCheck, LogOut, Menu, X, ExternalLink, ChevronLeft, ChevronRight, GalleryHorizontal,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useCms } from '../../context/CmsContext';
@@ -18,8 +18,8 @@ export default function AdminLayout() {
 
   useEffect(() => {
     document.title = `Dashboard | ${data.settings.company_name} Admin`;
-    applyFavicon(data.settings.favicon_url || undefined);
-  }, [data.settings.company_name, data.settings.favicon_url]);
+    applyFavicon(data.settings.logo_url || data.settings.favicon_url || undefined);
+  }, [data.settings.company_name, data.settings.logo_url, data.settings.favicon_url]);
 
   async function handleLogout() {
     await logout();
@@ -46,6 +46,7 @@ export default function AdminLayout() {
   const navItems = [
     { to: '/admin', label: 'Dashboard Overview', Icon: LayoutDashboard, end: true },
     { to: '/admin/pages', label: 'Page Management', Icon: FileText },
+    { to: '/admin/hero-slides', label: 'Hero Slider', Icon: GalleryHorizontal },
     { to: '/admin/services', label: 'Services', Icon: Briefcase },
     { to: '/admin/portfolio', label: 'Portfolio', Icon: FolderKanban },
     { to: '/admin/media', label: 'Media Library', Icon: ImageIcon },

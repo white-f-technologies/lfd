@@ -48,6 +48,7 @@ export default function ServicesAdmin() {
 
   async function save() {
     if (!editing || !editing.title.trim()) { show('error', 'Please enter a service title.'); return; }
+    if (!editing.image_url) { show('error', 'Every service must have a custom image. Please upload one.'); return; }
     setBusy(true);
     const isNew = !data.services.some(s => s.id === editing.id);
     const record: Service = {
@@ -191,7 +192,8 @@ export default function ServicesAdmin() {
                 <input type="number" min={1} className="input" value={editing.display_order} onChange={e => patch({ display_order: Number(e.target.value) || 1 })} />
               </Field>
             </div>
-            <ImageUploader label="Service Image (optional, overrides icon)" bucket="service-images" value={editing.image_url} onChange={url => patch({ image_url: url })} />
+            <ImageUploader label="Service Image *" bucket="service-images" value={editing.image_url} onChange={url => patch({ image_url: url })}
+              hint="Required for every service · JPG, PNG, WebP or GIF · max 5 MB" />
             <div className="flex flex-wrap gap-6 rounded-xl bg-mist p-4">
               <Toggle checked={editing.is_published} onChange={v => patch({ is_published: v })} label="Published" />
               <Toggle checked={editing.is_featured} onChange={v => patch({ is_featured: v })} label="Featured on Homepage" />

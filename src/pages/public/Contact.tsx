@@ -51,7 +51,8 @@ export default function Contact() {
     setSubmitting(true);
     setSubmitError('');
     const enquiry: ContactEnquiry = {
-      id: createId('enq'),
+      // Real UUID so the row the admin later updates is the same row the DB stored.
+      id: typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : createId('enq'),
       full_name: form.full_name.trim(), email: form.email.trim(), phone: form.phone.trim(),
       service_interested: form.service_interested, subject: form.subject.trim(), message: form.message.trim(),
       status: 'New', admin_notes: '', created_at: new Date().toISOString(), updated_at: new Date().toISOString(),
@@ -60,6 +61,7 @@ export default function Contact() {
     try {
       if (supabase) {
         const { error } = await supabase.from('contact_enquiries').insert({
+          id: enquiry.id,
           full_name: enquiry.full_name, email: enquiry.email, phone: enquiry.phone,
           service_interested: enquiry.service_interested || null, subject: enquiry.subject,
           message: enquiry.message, status: 'New',

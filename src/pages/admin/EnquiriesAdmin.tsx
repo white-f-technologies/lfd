@@ -94,15 +94,33 @@ export default function EnquiriesAdmin() {
   async function changeStatus(enquiry: ContactEnquiry, status: EnquiryStatus) {
     await update(draft => ({ ...draft, enquiries: draft.enquiries.map(e => e.id === enquiry.id ? { ...e, status, updated_at: new Date().toISOString() } : e) }),
       { action: `Enquiry from ${enquiry.full_name} marked "${status}"`, entity_type: 'enquiry', entity_id: enquiry.id, admin_id: user?.id, admin_name: user?.full_name });
-    if (supabase) await supabase.from('contact_enquiries').update({ status }).eq('id', enquiry.id);
+    if (supabase) {
+      const { error } = await supabase.from('contact_enquiries').update({ status }).eq('id', enquiry.id);
+      if (error) {
+        show('error', `Could not save status: ${error.message}`);
+        void refetchRows();
+        return;
+      }
+      await refetchRows(); // sync from DB truth so the tag can never lie
+      try { localStorage.setItem('lfd_enquiry_ping', String(Date.now())); } catch { /* ignore */ }
+    }
     show('success', `Enquiry marked as ${status}.`);
+  }
+
+  async function refetchRows() {
+    if (!supabase) return;
+    const { data: rows, error } = await supabase.from('contact_enquiries').select('*').order('created_at', { ascending: false }).limit(500);
+    if (!error && rows) void update(draft => ({ ...draft, enquiries: rows as ContactEnquiry[] }));
   }
 
   async function saveNotes() {
     if (!selected) return;
     await update(draft => ({ ...draft, enquiries: draft.enquiries.map(e => e.id === selected.id ? { ...e, admin_notes: notesDraft, updated_at: new Date().toISOString() } : e) }),
       { action: `Updated internal notes on enquiry from ${selected.full_name}`, entity_type: 'enquiry', entity_id: selected.id, admin_id: user?.id, admin_name: user?.full_name });
-    if (supabase) await supabase.from('contact_enquiries').update({ admin_notes: notesDraft }).eq('id', selected.id);
+    if (supabase) {
+      const { error } = await supabase.from('contact_enquiries').update({ admin_notes: notesDraft }).eq('id', selected.id);
+      if (error) { show('error', `Could not save notes: ${error.message}`); void refetchRows(); return; }
+    }
     show('success', 'Internal notes saved.');
   }
 

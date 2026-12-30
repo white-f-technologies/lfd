@@ -17,6 +17,7 @@ const Contact = lazy(() => import('./pages/public/Contact'));
 const Login = lazy(() => import('./pages/admin/Login'));
 const Dashboard = lazy(() => import('./pages/admin/Dashboard'));
 const PagesAdmin = lazy(() => import('./pages/admin/PagesAdmin'));
+const HeroSlidesAdmin = lazy(() => import('./pages/admin/HeroSlidesAdmin'));
 const ServicesAdmin = lazy(() => import('./pages/admin/ServicesAdmin'));
 const PortfolioAdmin = lazy(() => import('./pages/admin/PortfolioAdmin'));
 const MediaLibrary = lazy(() => import('./pages/admin/MediaLibrary'));
@@ -66,6 +67,7 @@ export default function App() {
           <Route element={<AdminLayout />}>
             <Route index element={<Dashboard />} />
             <Route path="pages" element={<PagesAdmin />} />
+          <Route path="hero-slides" element={<HeroSlidesAdmin />} />
             <Route path="services" element={<ServicesAdmin />} />
             <Route path="portfolio" element={<PortfolioAdmin />} />
             <Route path="media" element={<MediaLibrary />} />
