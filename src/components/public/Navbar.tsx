@@ -80,7 +80,6 @@ export default function Navbar() {
             <div className="flex items-center gap-5">
               {s.phone && <a href={`tel:${s.phone.replace(/\s/g, '')}`} className="flex items-center gap-1.5 hover:text-white"><Phone className="h-3.5 w-3.5 text-brand-300" /> {s.phone}</a>}
               {s.email && <a href={`mailto:${s.email}`} className="flex items-center gap-1.5 hover:text-white"><Mail className="h-3.5 w-3.5 text-brand-300" /> {s.email}</a>}
-              <span className="hidden text-slate-400 lg:inline">{s.location}</span>
             </div>
             {socials.length > 0 && (
               <div className="flex items-center gap-3">

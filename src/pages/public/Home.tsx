@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Phone, CheckCircle2, Quote, MonitorSmartphone, ShieldCheck, HeartHandshake, Lightbulb, Headset } from 'lucide-react';
+import { ArrowRight, Phone, CheckCircle2, Quote, MonitorSmartphone, ShieldCheck, HeartHandshake, Lightbulb, Headset, Target, Eye } from 'lucide-react';
 import { useCms, sectionOf } from '../../context/CmsContext';
 import { ServiceCard, ProjectCard, SectionHeading } from '../../components/public/cards';
 import HeroSlider from '../../components/public/HeroSlider';
@@ -20,6 +20,8 @@ export default function Home() {
   const testSec = sectionOf(data, 'home', 'testimonials');
   const ctaSec = sectionOf(data, 'home', 'cta');
   const teamSec = sectionOf(data, 'home', 'team');
+  const mission = sectionOf(data, 'about', 'mission');
+  const vision = sectionOf(data, 'about', 'vision');
   const teamMembers = publishedTeam(data.teamMembers ?? []);
 
   const featuredServices = data.services.filter(x => x.is_published && x.is_featured).slice(0, 6);
@@ -90,6 +92,38 @@ export default function Home() {
         </div>
       </section>
       </>)}
+
+      {/* MISSION AND VISION */}
+      {(mission?.is_visible !== false || vision?.is_visible !== false) && (
+        <section className="bg-white">
+          <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-12">
+            <div className="grid gap-5 md:grid-cols-2">
+              {mission?.is_visible !== false && (
+                <div className="card border-l-4 border-l-brand-500 p-6">
+                  <h2 className="flex items-center gap-3 text-xl font-extrabold text-navy">
+                    <Target className="h-6 w-6 text-brand-500" />
+                    {mission?.heading || 'Our Mission'}
+                  </h2>
+                  <p className="mt-3 text-[15px] leading-relaxed text-slate-600">
+                    {mission?.description || 'To deliver practical, reliable and creative digital solutions that help individuals, businesses and organisations in Kasese and beyond achieve more through technology.'}
+                  </p>
+                </div>
+              )}
+              {vision?.is_visible !== false && (
+                <div className="card border-l-4 border-l-accent-500 p-6">
+                  <h2 className="flex items-center gap-3 text-xl font-extrabold text-navy">
+                    <Eye className="h-6 w-6 text-accent-500" />
+                    {vision?.heading || 'Our Vision'}
+                  </h2>
+                  <p className="mt-3 text-[15px] leading-relaxed text-slate-600">
+                    {vision?.description || 'To be a trusted technology partner, known for practical solutions, professional creativity and reliable support.'}
+                  </p>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* FEATURED SERVICES */}
       {svcSec?.is_visible !== false && (
@@ -228,7 +262,7 @@ export default function Home() {
       {/* CTA */}
       {ctaSec?.is_visible !== false && (
         <section className="bg-navy">
-          <div className="mx-auto max-w-4xl px-4 py-16 text-center sm:px-6 lg:py-20">
+          <div className="mx-auto max-w-4xl px-4 py-8 text-center sm:px-6 lg:py-10">
             <h2 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">{ctaSec?.heading || "Let's Build Something Great Together"}</h2>
             <p className="mx-auto mt-4 max-w-2xl text-[15px] leading-relaxed text-slate-300">
               {ctaSec?.description || "Tell us about your project or challenge, we'll help you find a practical digital solution."}

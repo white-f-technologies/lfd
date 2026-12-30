@@ -20,7 +20,7 @@ export default function Footer() {
 
   return (
     <footer className="bg-navy text-slate-200">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
+      <div className="mx-auto grid max-w-7xl gap-6 px-4 py-8 sm:px-6 md:grid-cols-2 lg:grid-cols-4 lg:px-8">
         <div>
           <div className="[&_span]:!text-white"><Logo light /></div>
           <p className="mt-4 text-sm leading-relaxed text-slate-300">{s.footer_text || s.description}</p>
@@ -41,7 +41,7 @@ export default function Footer() {
           <ul className="mt-4 space-y-2.5 text-sm">
             {[
               ['/', 'Home'], ['/about', 'About Us'], ['/services', 'Our Services'],
-              ['/portfolio', 'Portfolio'], ['/contact', 'Contact Us'], ['/admin/login', 'Admin Login'],
+              ['/portfolio', 'Portfolio'], ['/contact', 'Contact Us'], 
             ].map(([to, label]) => (
               <li key={to}>
                 <Link to={to} className="inline-flex items-center gap-1 text-slate-300 transition hover:text-brand-300">
@@ -62,8 +62,7 @@ export default function Footer() {
                 </Link>
               </li>
             ))}
-            {publishedServices.length === 0 && <li className="text-slate-400">Services coming soon.</li>}
-          </ul>
+            </ul>
         </nav>
 
         <div>
@@ -84,7 +83,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-5 text-center text-xs text-slate-400 sm:flex-row sm:px-6 sm:text-left lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-1 px-4 py-3 text-center text-xs text-slate-400 sm:flex-row sm:px-6 sm:text-left lg:px-8">
           <p>© {year} {s.company_name}. All rights reserved.</p>
           <p>{s.location} · Technology, Creativity and Digital Solutions</p>
         </div>

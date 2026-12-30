@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Target, Eye, Award, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, Award, CheckCircle2, Target } from 'lucide-react';
 import { useCms, sectionOf } from '../../context/CmsContext';
 import { SectionHeading } from '../../components/public/cards';
 import TeamSection, { publishedTeam } from '../../components/public/TeamSection';
@@ -10,8 +10,6 @@ export default function About() {
   const { data } = useCms();
   const s = data.settings;
   const page = data.pages.find(p => p.slug === 'about');
-  const mission = sectionOf(data, 'about', 'mission');
-  const vision = sectionOf(data, 'about', 'vision');
   const valuesSec = sectionOf(data, 'about', 'values');
   const values = (valuesSec?.content || 'Professionalism|Reliability|Creativity|Customer Focus|Practical Problem-Solving|Integrity')
     .split('|').map(x => x.trim()).filter(Boolean);
@@ -38,18 +36,6 @@ export default function About() {
             {paragraphs.map((p, i) => (
               <p key={i} className="text-[15px] leading-relaxed text-slate-600">{p}</p>
             ))}
-            {mission?.is_visible !== false && (
-              <div className="card border-l-4 border-l-brand-500 p-5">
-                <h2 className="flex items-center gap-2 text-base font-bold text-navy"><Target className="h-5 w-5 text-brand-500" /> {mission?.heading || 'Our Mission'}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{mission?.description}</p>
-              </div>
-            )}
-            {vision?.is_visible !== false && (
-              <div className="card border-l-4 border-l-accent-500 p-5">
-                <h2 className="flex items-center gap-2 text-base font-bold text-navy"><Eye className="h-5 w-5 text-accent-500" /> {vision?.heading || 'Our Vision'}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{vision?.description}</p>
-              </div>
-            )}
           </div>
           <div>
             {s.about_image_url ? (

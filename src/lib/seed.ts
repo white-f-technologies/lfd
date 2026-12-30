@@ -14,7 +14,7 @@ export const DEFAULT_SETTINGS: CmsState['settings'] = {
   whatsapp: '256700000000',
   email: 'info@lfdtechnologies.com',
   location: 'Kasese Municipality, Uganda',
-  address_note: 'Kasese Municipality, Uganda',
+  address_note: '',
   facebook_url: '#',
   instagram_url: '#',
   twitter_url: '#',
@@ -96,7 +96,7 @@ const aboutPageId = uid('page');
 export const DEFAULT_HERO_SLIDES: CmsState['heroSlides'] = [
   {
     id: 'hero-slide-1', title: 'Technology, Creativity and Digital Solutions for Your Business.',
-    subtitle: 'Kasese Municipality, Uganda',
+    subtitle: '',
     description: 'Practical digital solutions, software systems, creative design and professional IT services that help individuals, businesses and organisations achieve more.',
     image_url: '/images/hero/hero-1.svg', primary_text: 'Explore Our Services', primary_link: '/services',
     secondary_text: 'Get in Touch', secondary_link: '/contact', display_order: 1, is_published: true,
