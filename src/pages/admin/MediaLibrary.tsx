@@ -3,7 +3,7 @@ import { Upload, Trash2, Copy, Check, Loader2, ImagePlus, ShieldAlert } from 'lu
 import { useCms } from '../../context/CmsContext';
 import { useAuth } from '../../context/AuthContext';
 import { AdminPageHeader, ConfirmDialog, EmptyState, useToast, Toast } from '../../components/admin/ui';
-import { createId } from '../../lib/seed';
+import { newDbId } from '../../lib/utils';
 import { uploadImage, formatDate } from '../../lib/utils';
 import { supabase, STORAGE_BUCKETS } from '../../lib/supabase';
 import type { MediaItem } from '../../types';
@@ -70,7 +70,7 @@ export default function MediaLibrary() {
     try {
       for (const file of Array.from(files)) {
         const url = await uploadImage(file, bucket);
-        added.push({ id: createId('media'), name: file.name, url, bucket, size: file.size, mime: file.type, created_at: new Date().toISOString() });
+        added.push({ id: newDbId(), name: file.name, url, bucket, size: file.size, mime: file.type, created_at: new Date().toISOString() });
       }
       setRemoteMedia(prev => [...added, ...prev.filter(p => !added.some(a => a.url === p.url))]);
       await update(draft => ({ ...draft, media: [...added, ...draft.media] }),

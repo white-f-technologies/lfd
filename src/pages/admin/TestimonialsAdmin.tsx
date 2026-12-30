@@ -3,7 +3,7 @@ import { Plus, Pencil, Trash2, Search, Check, X } from 'lucide-react';
 import { useCms } from '../../context/CmsContext';
 import { useAuth } from '../../context/AuthContext';
 import { AdminPageHeader, Modal, ConfirmDialog, Toggle, EmptyState, ImageUploader, Field, useToast, Toast } from '../../components/admin/ui';
-import { createId } from '../../lib/seed';
+import { newDbId } from '../../lib/utils';
 import type { Testimonial } from '../../types';
 
 const emptyForm = (): Testimonial => ({
@@ -18,7 +18,7 @@ function stateBadge(t: Testimonial) {
 }
 
 export default function TestimonialsAdmin() {
-  const { data, update, persistToSupabase, deleteFromSupabase } = useCms();
+  const { data, update, reload, persistToSupabase, deleteFromSupabase } = useCms();
   const { user } = useAuth();
   const { toast, show } = useToast();
   const [search, setSearch] = useState('');
@@ -43,7 +43,7 @@ export default function TestimonialsAdmin() {
     setBusy(true);
     const isNew = !data.testimonials.some(t => t.id === editing.id);
     const record: Testimonial = {
-      ...editing, id: editing.id || createId('test'),
+      ...editing, id: editing.id || newDbId(),
       is_published: editing.is_approved ? editing.is_published : false,
       updated_at: new Date().toISOString(),
     };
@@ -51,11 +51,12 @@ export default function TestimonialsAdmin() {
       ...draft,
       testimonials: isNew ? [record, ...draft.testimonials] : draft.testimonials.map(t => t.id === record.id ? record : t),
     }), { action: `${isNew ? 'Added' : 'Updated'} testimonial from ${record.customer_name}`, entity_type: 'testimonial', entity_id: record.id, admin_id: user?.id, admin_name: user?.full_name });
-    await persistToSupabase('testimonials', {
+    const persistError = await persistToSupabase('testimonials', {
       id: record.id, customer_name: record.customer_name, customer_position: record.customer_position || null,
       testimonial: record.testimonial, image_url: record.image_url || null,
       is_approved: record.is_approved, is_published: record.is_published,
     });
+    if (persistError) { setBusy(false); show('error', `Could not save to the database: ${persistError}`); void reload(); return; }
     setBusy(false); setModalOpen(false);
     show('success', 'Testimonial saved.');
   }

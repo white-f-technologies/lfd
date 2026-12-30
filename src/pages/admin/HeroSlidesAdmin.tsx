@@ -3,7 +3,7 @@ import { Plus, Pencil, Trash2, ArrowUp, ArrowDown } from 'lucide-react';
 import { useCms } from '../../context/CmsContext';
 import { useAuth } from '../../context/AuthContext';
 import { AdminPageHeader, Modal, ConfirmDialog, Toggle, StatusBadge, EmptyState, ImageUploader, Field, useToast, Toast } from '../../components/admin/ui';
-import { createId } from '../../lib/seed';
+import { newDbId } from '../../lib/utils';
 import type { HeroSlide } from '../../types';
 
 const emptyForm = (): HeroSlide => ({
@@ -14,7 +14,7 @@ const emptyForm = (): HeroSlide => ({
 });
 
 export default function HeroSlidesAdmin() {
-  const { data, update, persistToSupabase, deleteFromSupabase } = useCms();
+  const { data, update, reload, persistToSupabase, deleteFromSupabase } = useCms();
   const { user } = useAuth();
   const { toast, show } = useToast();
   const [editing, setEditing] = useState<HeroSlide | null>(null);
@@ -35,17 +35,18 @@ export default function HeroSlidesAdmin() {
     if (!editing.image_url) { show('error', 'Please upload a slide image.'); return; }
     setBusy(true);
     const isNew = !slides.some(s => s.id === editing.id);
-    const record: HeroSlide = { ...editing, id: editing.id || createId('hero'), updated_at: new Date().toISOString() };
+    const record: HeroSlide = { ...editing, id: editing.id || newDbId(), updated_at: new Date().toISOString() };
     await update(draft => ({
       ...draft,
       heroSlides: isNew ? [...(draft.heroSlides ?? []), record] : (draft.heroSlides ?? []).map(s => s.id === record.id ? record : s),
     }), { action: `${isNew ? 'Created' : 'Updated'} hero slide "${record.title}"`, entity_type: 'hero_slide', entity_id: record.id, admin_id: user?.id, admin_name: user?.full_name });
-    await persistToSupabase('hero_slides', {
+    const persistError = await persistToSupabase('hero_slides', {
       id: record.id, title: record.title, subtitle: record.subtitle, description: record.description,
       image_url: record.image_url, primary_text: record.primary_text, primary_link: record.primary_link,
       secondary_text: record.secondary_text, secondary_link: record.secondary_link,
       display_order: record.display_order, is_published: record.is_published,
     });
+    if (persistError) { setBusy(false); show('error', `Could not save to the database: ${persistError}`); void reload(); return; }
     setBusy(false); setModalOpen(false);
     show('success', 'Hero slide saved.');
   }

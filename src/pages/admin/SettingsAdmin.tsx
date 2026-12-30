@@ -25,7 +25,7 @@ export default function SettingsAdmin() {
         setting_key, setting_value: String(value ?? ''), updated_by: user?.id ?? null,
       }));
       const { error } = await supabase.from('site_settings').upsert(rows, { onConflict: 'setting_key' });
-      if (error) show('error', `Saved locally, but Supabase reported: ${error.message}`);
+      if (error) { setSaving(false); show('error', `Could not save to the database: ${error.message}`); return; }
     }
     setSaving(false);
     show('success', 'Settings saved.');

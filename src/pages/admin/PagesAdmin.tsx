@@ -11,7 +11,7 @@ const PAGE_LABELS: Record<string, string> = {
 };
 
 export default function PagesAdmin() {
-  const { data, update, persistToSupabase } = useCms();
+  const { data, update, reload, persistToSupabase } = useCms();
   const { user } = useAuth();
   const { toast, show } = useToast();
   const [selectedSlug, setSelectedSlug] = useState('home');
@@ -53,10 +53,14 @@ export default function PagesAdmin() {
         return u ? { ...u, updated_at: new Date().toISOString() } : s;
       }),
     }), { action: `Updated page "${updatedPage.title}"`, entity_type: 'page', entity_id: page.id, admin_id: user?.id, admin_name: user?.full_name });
-    await persistToSupabase('pages', { id: updatedPage.id, slug: updatedPage.slug, title: updatedPage.title, content: updatedPage.content, meta_title: updatedPage.meta_title, meta_description: updatedPage.meta_description, is_published: updatedPage.is_published });
-    for (const sec of updatedSections) {
-      await persistToSupabase('page_sections', { id: sec.id, page_id: sec.page_id, section_key: sec.section_key, heading: sec.heading, description: sec.description, image_url: sec.image_url || null, content: sec.content, display_order: sec.display_order, is_visible: sec.is_visible });
+    let persistError = await persistToSupabase('pages', { id: updatedPage.id, slug: updatedPage.slug, title: updatedPage.title, content: updatedPage.content, meta_title: updatedPage.meta_title, meta_description: updatedPage.meta_description, is_published: updatedPage.is_published });
+    if (!persistError) {
+      for (const sec of updatedSections) {
+        persistError = await persistToSupabase('page_sections', { id: sec.id, page_id: sec.page_id, section_key: sec.section_key, heading: sec.heading, description: sec.description, image_url: sec.image_url || null, content: sec.content, display_order: sec.display_order, is_visible: sec.is_visible });
+        if (persistError) break;
+      }
     }
+    if (persistError) { setSaving(false); show('error', `Could not save to the database: ${persistError}`); void reload(); return; }
     setSaving(false);
     show('success', 'Page saved, the live website has been updated.');
   }

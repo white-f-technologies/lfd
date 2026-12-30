@@ -41,13 +41,25 @@ export default function Dashboard() {
     window.addEventListener('storage', onPing);
     return () => { cancelled = true; window.clearInterval(t); window.removeEventListener('storage', onPing); };
   }, []);
+  // Activity log straight from the database (admins only, RLS-enforced)
+  const [dbLogs, setDbLogs] = useState<{ id: string; action: string; admin_name?: string; created_at?: string }[] | null>(null);
+  useEffect(() => {
+    if (!supabase) return;
+    let cancelled = false;
+    supabase.from('activity_logs').select('id, action, created_at, profiles:admin_id(full_name)').order('created_at', { ascending: false }).limit(8)
+      .then(({ data: rows, error }) => {
+        if (cancelled || error || !rows) return;
+        setDbLogs(rows.map((r: any) => ({ id: r.id, action: r.action, admin_name: r.profiles?.full_name ?? 'Administrator', created_at: r.created_at })));
+      });
+    return () => { cancelled = true; };
+  }, []);
   const totalEnquiries = liveCounts?.total ?? data.enquiries.length;
   const newEnquiries = liveCounts?.fresh ?? data.enquiries.filter(e => e.status === 'New').length;
   const publishedProjects = data.projects.filter(p => p.is_published).length;
   const draftProjects = data.projects.filter(p => !p.is_published).length;
   const publishedTestimonials = data.testimonials.filter(t => t.is_approved && t.is_published).length;
   const recentEnquiries = data.enquiries.slice(0, 5);
-  const recentLogs = data.logs.slice(0, 8);
+  const recentLogs = dbLogs ?? data.logs.slice(0, 8);
 
   // Simple enquiry chart: last 7 days counts from real records
   const last7 = Array.from({ length: 7 }, (_, i) => {

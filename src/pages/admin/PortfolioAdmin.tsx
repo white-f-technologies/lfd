@@ -3,8 +3,8 @@ import { Plus, Pencil, Trash2, Search, ArrowUp, ArrowDown, ExternalLink, ImagePl
 import { useCms } from '../../context/CmsContext';
 import { useAuth } from '../../context/AuthContext';
 import { AdminPageHeader, Modal, ConfirmDialog, Toggle, StatusBadge, EmptyState, ImageUploader, Field, useToast, Toast } from '../../components/admin/ui';
-import { createId, slugify } from '../../lib/seed';
-import { uploadImage } from '../../lib/utils';
+import { slugify } from '../../lib/seed';
+import { uploadImage, newDbId } from '../../lib/utils';
 import { PROJECT_CATEGORIES } from '../../types';
 import type { PortfolioProject, PortfolioImage } from '../../types';
 
@@ -17,7 +17,7 @@ const emptyForm = (): PortfolioProject => ({
 });
 
 export default function PortfolioAdmin() {
-  const { data, update, persistToSupabase, deleteFromSupabase } = useCms();
+  const { data, update, reload, persistToSupabase, deleteFromSupabase } = useCms();
   const { user } = useAuth();
   const { toast, show } = useToast();
   const [search, setSearch] = useState('');
@@ -66,7 +66,7 @@ export default function PortfolioAdmin() {
     try {
       for (const file of Array.from(files)) {
         const url = await uploadImage(file, 'portfolio-images');
-        setGallery(g => [...g, { id: createId('img'), project_id: editing?.id || 'new', image_url: url, alt_text: editing?.title || 'Project screenshot', display_order: g.length + 1 }]);
+        setGallery(g => [...g, { id: newDbId(), project_id: editing?.id || 'new', image_url: url, alt_text: editing?.title || 'Project screenshot', display_order: g.length + 1 }]);
       }
     } catch (e) {
       show('error', e instanceof Error ? e.message : 'Upload failed.');
@@ -81,7 +81,7 @@ export default function PortfolioAdmin() {
     setBusy(true);
     const isNew = !data.projects.some(p => p.id === editing.id);
     const record: PortfolioProject = {
-      ...editing, id: editing.id || createId('prj'),
+      ...editing, id: editing.id || newDbId(),
       slug: editing.slug.trim() || slugify(editing.title),
       updated_at: new Date().toISOString(),
     };
@@ -91,13 +91,14 @@ export default function PortfolioAdmin() {
       projects: isNew ? [...draft.projects, record] : draft.projects.map(p => p.id === record.id ? record : p),
       projectImages: [...draft.projectImages.filter(i => i.project_id !== record.id), ...images],
     }), { action: `${isNew ? 'Created' : 'Updated'} project "${record.title}"`, entity_type: 'portfolio_project', entity_id: record.id, admin_id: user?.id, admin_name: user?.full_name });
-    await persistToSupabase('portfolio_projects', {
+    const persistError = await persistToSupabase('portfolio_projects', {
       id: record.id, title: record.title, slug: record.slug, description: record.description,
       detailed_description: record.detailed_description, problem: record.problem || null, features: record.features || null,
       category: record.category, live_url: record.live_url || null, logo_url: record.logo_url || null, thumbnail_url: record.thumbnail_url || null,
       technologies: record.technologies || null, is_featured: record.is_featured, is_published: record.is_published,
       display_order: record.display_order,
     });
+    if (persistError) { setBusy(false); show('error', `Could not save to the database: ${persistError}`); void reload(); return; }
     // Sync gallery: delete removed, upsert current
     const existingIds = new Set(data.projectImages.filter(i => i.project_id === record.id).map(i => i.id));
     for (const img of images) {

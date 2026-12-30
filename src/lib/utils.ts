@@ -52,6 +52,17 @@ export async function uploadImage(file: File, bucket = 'site-assets'): Promise<s
   });
 }
 
+/** UUID for rows that will be stored in Postgres (uuid primary keys). */
+export function newDbId(): string {
+  return typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : createFallbackId();
+}
+function createFallbackId() {
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+    const r = (Math.random() * 16) | 0;
+    return (c === 'x' ? r : (r & 0x3) | 0x8).toString(16);
+  });
+}
+
 export const FONT_SCALE_KEY = 'lfd_font_scale';
 
 /** Text-size preference (85%..125%), applied to the root font size. */

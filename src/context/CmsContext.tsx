@@ -35,7 +35,7 @@ function saveLocal(state: CmsState) {
 async function fetchFromSupabase(): Promise<CmsState | null> {
   if (!supabase) return null;
   try {
-    const [settingsRes, heroRes, pagesRes, sectionsRes, servicesRes, projectsRes, imagesRes, testimonialsRes, profilesRes, teamRes] = await Promise.all([
+    const [settingsRes, heroRes, pagesRes, sectionsRes, servicesRes, projectsRes, imagesRes, testimonialsRes, profilesRes, teamRes, logsRes] = await Promise.all([
       supabase.from('site_settings').select('*'),
       supabase.from('hero_slides').select('*').order('display_order'),
       supabase.from('pages').select('*'),
@@ -46,6 +46,7 @@ async function fetchFromSupabase(): Promise<CmsState | null> {
       supabase.from('testimonials').select('*').order('created_at', { ascending: false }),
       supabase.from('profiles').select('*').order('created_at'),
       supabase.from('team_members').select('*').order('display_order'),
+      supabase.from('activity_logs').select('*').order('created_at', { ascending: false }).limit(50),
     ]);
     if (settingsRes.error || servicesRes.error || projectsRes.error) return null;
     const fallback = seedState();
@@ -63,10 +64,11 @@ async function fetchFromSupabase(): Promise<CmsState | null> {
       projectImages: (imagesRes.data ?? []) as any,
       testimonials: (testimonialsRes.data ?? []) as any,
       profiles: (profilesRes.data?.length ? profilesRes.data : fallback.profiles) as any,
-      // Enquiries + logs are loaded on demand in admin screens for privacy/perf.
+      // Enquiries are loaded on demand in the admin screen (private data);
+      // activity logs come from the DB when signed in as an admin (RLS: anon gets []).
       enquiries: fallback.enquiries,
       media: fallback.media,
-      logs: fallback.logs,
+      logs: (logsRes.data ?? []) as any,
     };
   } catch {
     return null;
@@ -79,8 +81,8 @@ interface CmsContextValue {
   backend: 'supabase' | 'local';
   update: (mutator: (draft: CmsState) => CmsState, log?: { action: string; entity_type: string; entity_id?: string; admin_id?: string; admin_name?: string }) => Promise<void>;
   reload: () => Promise<void>;
-  persistToSupabase: (table: string, row: Record<string, any>) => Promise<void>;
-  deleteFromSupabase: (table: string, id: string) => Promise<void>;
+  persistToSupabase: (table: string, row: Record<string, any>) => Promise<string | null>;
+  deleteFromSupabase: (table: string, id: string) => Promise<string | null>;
 }
 
 const CmsContext = createContext<CmsContextValue | null>(null);
@@ -101,17 +103,19 @@ export function CmsProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => { reload(); }, [reload]);
 
-  const persistToSupabase = useCallback(async (table: string, row: Record<string, any>) => {
-    if (!supabase) return;
+  const persistToSupabase = useCallback(async (table: string, row: Record<string, any>): Promise<string | null> => {
+    if (!supabase) return null;
     const clean = Object.fromEntries(Object.entries(row).filter(([k]) => !['admin_name', 'password'].includes(k)));
     const { error } = await supabase.from(table).upsert(clean);
-    if (error) console.warn(`[LFD] Supabase upsert ${table} failed:`, error.message);
+    if (error) { console.warn(`[LFD] Supabase upsert ${table} failed:`, error.message); return error.message; }
+    return null;
   }, []);
 
-  const deleteFromSupabase = useCallback(async (table: string, id: string) => {
-    if (!supabase) return;
+  const deleteFromSupabase = useCallback(async (table: string, id: string): Promise<string | null> => {
+    if (!supabase) return null;
     const { error } = await supabase.from(table).delete().eq('id', id);
-    if (error) console.warn(`[LFD] Supabase delete ${table} failed:`, error.message);
+    if (error) { console.warn(`[LFD] Supabase delete ${table} failed:`, error.message); return error.message; }
+    return null;
   }, []);
 
   const update = useCallback(async (

@@ -3,7 +3,8 @@ import { Plus, Pencil, Trash2, Search, ArrowUp, ArrowDown, ExternalLink } from '
 import { useCms } from '../../context/CmsContext';
 import { useAuth } from '../../context/AuthContext';
 import { AdminPageHeader, Modal, ConfirmDialog, Toggle, StatusBadge, EmptyState, ImageUploader, Field, useToast, Toast } from '../../components/admin/ui';
-import { createId, slugify } from '../../lib/seed';
+import { slugify } from '../../lib/seed';
+import { newDbId } from '../../lib/utils';
 import { SERVICE_ICONS } from '../../components/public/cards';
 import { SERVICE_ICON_OPTIONS } from '../../types';
 import type { Service } from '../../types';
@@ -14,7 +15,7 @@ const emptyForm = (): Service => ({
 });
 
 export default function ServicesAdmin() {
-  const { data, update, persistToSupabase, deleteFromSupabase } = useCms();
+  const { data, update, reload, persistToSupabase, deleteFromSupabase } = useCms();
   const { user } = useAuth();
   const { toast, show } = useToast();
   const [search, setSearch] = useState('');
@@ -52,7 +53,7 @@ export default function ServicesAdmin() {
     setBusy(true);
     const isNew = !data.services.some(s => s.id === editing.id);
     const record: Service = {
-      ...editing, id: editing.id || createId('svc'),
+      ...editing, id: editing.id || newDbId(),
       slug: editing.slug.trim() || slugify(editing.title),
       updated_at: new Date().toISOString(),
     };
@@ -60,11 +61,12 @@ export default function ServicesAdmin() {
       ...draft,
       services: isNew ? [...draft.services, record] : draft.services.map(s => s.id === record.id ? record : s),
     }), { action: `${isNew ? 'Created' : 'Updated'} service "${record.title}"`, entity_type: 'service', entity_id: record.id, admin_id: user?.id, admin_name: user?.full_name });
-    await persistToSupabase('services', {
+    const persistError = await persistToSupabase('services', {
       id: record.id, title: record.title, slug: record.slug, description: record.description,
       detailed_description: record.detailed_description, image_url: record.image_url || null, icon: record.icon,
       display_order: record.display_order, is_published: record.is_published,
     });
+    if (persistError) { setBusy(false); show('error', `Could not save to the database: ${persistError}`); void reload(); return; }
     setBusy(false); setModalOpen(false);
     show('success', `Service "${record.title}" saved${record.is_published ? ' and published' : ''}.`);
   }

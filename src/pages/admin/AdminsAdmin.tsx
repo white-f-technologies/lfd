@@ -11,7 +11,7 @@ import type { Profile, Role } from '../../types';
 const emptyForm = (): Profile => ({ id: '', full_name: '', email: '', role: 'content_manager', is_active: true, password: '' });
 
 export default function AdminsAdmin() {
-  const { data, update, persistToSupabase } = useCms();
+  const { data, update, reload, persistToSupabase } = useCms();
   const { user } = useAuth();
   const { toast, show } = useToast();
   const [editing, setEditing] = useState<Profile | null>(null);
@@ -41,7 +41,8 @@ export default function AdminsAdmin() {
         ...draft,
         profiles: draft.profiles.some(p => p.id === record.id) ? draft.profiles.map(p => p.id === record.id ? record : p) : [...draft.profiles, record as Profile],
       }), { action: `Updated administrator ${record.full_name} (${record.role})`, entity_type: 'profile', entity_id: record.id, admin_id: user?.id, admin_name: user?.full_name });
-      await persistToSupabase('profiles', { id: record.id, full_name: record.full_name, email: record.email, role: record.role, is_active: record.is_active });
+      const persistError = await persistToSupabase('profiles', { id: record.id, full_name: record.full_name, email: record.email, role: record.role, is_active: record.is_active });
+      if (persistError) { setBusy(false); show('error', `Could not save to the database: ${persistError}`); void reload(); return; }
       setBusy(false); setModalOpen(false);
       show('success', 'Administrator profile saved.');
       return;
@@ -63,7 +64,8 @@ export default function AdminsAdmin() {
     const next = { ...p, is_active: !p.is_active };
     await update(draft => ({ ...draft, profiles: draft.profiles.map(x => x.id === p.id ? next : x) }),
       { action: `${next.is_active ? 'Activated' : 'Deactivated'} administrator ${p.full_name}`, entity_type: 'profile', entity_id: p.id, admin_id: user?.id, admin_name: user?.full_name });
-    await persistToSupabase('profiles', { id: p.id, is_active: next.is_active });
+    const persistError = await persistToSupabase('profiles', { id: p.id, is_active: next.is_active });
+    if (persistError) { show('error', `Could not save to the database: ${persistError}`); return; }
     show('success', next.is_active ? 'Account activated.' : 'Account deactivated, they can no longer sign in.');
   }
 

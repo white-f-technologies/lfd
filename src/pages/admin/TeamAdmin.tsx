@@ -3,7 +3,7 @@ import { Plus, Pencil, Trash2, Search, ArrowUp, ArrowDown } from 'lucide-react';
 import { useCms } from '../../context/CmsContext';
 import { useAuth } from '../../context/AuthContext';
 import { AdminPageHeader, Modal, ConfirmDialog, Toggle, StatusBadge, EmptyState, ImageUploader, Field, useToast, Toast } from '../../components/admin/ui';
-import { createId } from '../../lib/seed';
+import { newDbId } from '../../lib/utils';
 import type { TeamMember } from '../../types';
 
 const emptyForm = (): TeamMember => ({
@@ -13,7 +13,7 @@ const emptyForm = (): TeamMember => ({
 });
 
 export default function TeamAdmin() {
-  const { data, update, persistToSupabase, deleteFromSupabase } = useCms();
+  const { data, update, reload, persistToSupabase, deleteFromSupabase } = useCms();
   const { user } = useAuth();
   const { toast, show } = useToast();
   const [search, setSearch] = useState('');
@@ -37,18 +37,24 @@ export default function TeamAdmin() {
     if (editing.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(editing.email.trim())) { show('error', 'Please enter a valid email or leave it blank.'); return; }
     setBusy(true);
     const isNew = !(data.teamMembers ?? []).some(m => m.id === editing.id);
-    const record: TeamMember = { ...editing, id: editing.id || createId('team'), updated_at: new Date().toISOString() };
+    const record: TeamMember = { ...editing, id: editing.id || newDbId(), updated_at: new Date().toISOString() };
     await update(draft => ({
       ...draft,
       teamMembers: isNew ? [...(draft.teamMembers ?? []), record] : (draft.teamMembers ?? []).map(m => m.id === record.id ? record : m),
     }), { action: `${isNew ? 'Added' : 'Updated'} team member ${record.full_name}`, entity_type: 'team_member', entity_id: record.id, admin_id: user?.id, admin_name: user?.full_name });
-    await persistToSupabase('team_members', {
+    const persistError = await persistToSupabase('team_members', {
       id: record.id, full_name: record.full_name, role: record.role, bio: record.bio,
       photo_url: record.photo_url || null, email: record.email || null, phone: record.phone,
       facebook_url: record.facebook_url, instagram_url: record.instagram_url,
       twitter_url: record.twitter_url, linkedin_url: record.linkedin_url,
       display_order: record.display_order, is_published: record.is_published,
     });
+    if (persistError) {
+      setBusy(false);
+      show('error', `Could not save to the database: ${persistError}`);
+      void reload();
+      return;
+    }
     setBusy(false); setModalOpen(false);
     show('success', 'Team member saved.');
   }
