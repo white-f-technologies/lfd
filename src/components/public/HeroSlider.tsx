@@ -43,7 +43,7 @@ export default function HeroSlider({ slides }: { slides: HeroSlide[] }) {
       {slides.map((s, i) => (
         <div key={s.id} className={`absolute inset-0 transition-opacity duration-1000 ${i === index ? 'opacity-100' : 'opacity-0'}`} aria-hidden={i !== index}>
           {s.image_url
-            ? <img src={s.image_url} alt="" className={`h-full w-full object-cover ${i === index ? 'kenburns' : ''}`} loading={i === 0 ? 'eager' : 'lazy'} />
+            ? <img src={s.image_url} alt="" width={1600} height={900} decoding="async" fetchPriority={i === 0 ? 'high' : 'low'} className={`h-full w-full object-cover ${i === index ? 'kenburns' : ''}`} loading={i === 0 ? 'eager' : 'lazy'} />
             : <div className="h-full w-full bg-navy" />}
         </div>
       ))}

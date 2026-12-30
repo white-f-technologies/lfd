@@ -29,7 +29,7 @@ export function ServiceCard({ service }: { service: Service }) {
   return (
     <article className="card group flex flex-col overflow-hidden transition hover:-translate-y-0.5 hover:shadow-lift">
       {service.image_url ? (
-        <img src={service.image_url} alt={service.title} loading="lazy" className="h-44 w-full object-cover" />
+        <img src={service.image_url} alt={service.title} width={800} height={600} decoding="async" loading="lazy" className="h-44 w-full object-cover" />
       ) : (
         <div className="flex h-44 w-full items-center justify-center bg-brand-50">
           <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-brand-500 shadow-card">
@@ -57,7 +57,7 @@ export function ProjectCard({ project }: { project: PortfolioProject }) {
   return (
     <article className="card group flex flex-col overflow-hidden transition hover:-translate-y-0.5 hover:shadow-lift">
       {project.thumbnail_url ? (
-        <img src={project.thumbnail_url} alt={`${project.title} screenshot`} loading="lazy" className="h-52 w-full object-cover" />
+        <img src={project.thumbnail_url} alt={`${project.title} screenshot`} width={800} height={600} decoding="async" loading="lazy" className="h-52 w-full object-cover" />
       ) : (
         <Placeholder label={project.title} className="h-52" />
       )}

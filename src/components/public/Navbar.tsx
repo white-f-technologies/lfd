@@ -12,6 +12,16 @@ const links = [
   { to: '/contact', label: 'Contact' },
 ];
 
+// Warm the matching page chunk on hover/focus so navigation feels instant
+// even on slow connections (failures are ignored; the click will retry).
+const PREFETCH: Record<string, () => Promise<unknown>> = {
+  '/about': () => import('../../pages/public/About'),
+  '/services': () => import('../../pages/public/Services'),
+  '/portfolio': () => import('../../pages/public/Portfolio'),
+  '/contact': () => import('../../pages/public/Contact'),
+};
+const prefetch = (to: string) => () => { PREFETCH[to]?.().catch(() => {}); };
+
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const location = useLocation();
@@ -26,7 +36,7 @@ export default function Navbar() {
         <Logo />
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
           {links.map(l => (
-            <NavLink key={l.to} to={l.to} end={l.to === '/'}
+            <NavLink key={l.to} to={l.to} end={l.to === '/'} onMouseEnter={prefetch(l.to)} onFocus={prefetch(l.to)}
               className={({ isActive }) => `rounded-md px-3.5 py-2 text-sm font-semibold transition ${isActive || active(l.to) ? 'text-brand-600' : 'text-navy hover:text-brand-600'}`}>
               {l.label}
             </NavLink>

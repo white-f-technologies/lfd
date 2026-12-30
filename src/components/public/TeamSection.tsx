@@ -14,7 +14,7 @@ export function TeamCard({ member }: { member: TeamMember }) {
   return (
     <article className="card flex h-full flex-col overflow-hidden text-center transition hover:-translate-y-0.5 hover:shadow-lift">
       {member.photo_url ? (
-        <img src={member.photo_url} alt={member.full_name} loading="lazy" className="h-64 w-full object-cover object-top" />
+        <img src={member.photo_url} alt={member.full_name} width={800} height={800} decoding="async" loading="lazy" className="h-64 w-full object-cover object-top" />
       ) : (
         <div className="flex h-64 w-full items-center justify-center bg-brand-50" aria-hidden="true">
           <span className="flex h-20 w-20 items-center justify-center rounded-full bg-brand-500 text-2xl font-extrabold text-white">
