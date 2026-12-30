@@ -24,6 +24,10 @@ body { @apply bg-white text-navy font-sans antialiased; }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @keyframes kenBurns { from { transform: scale(1); } to { transform: scale(1.09); } }
 @keyframes pageIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes slideInRight { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.animate-slide-in-right { animation: slideInRight .32s cubic-bezier(.22,.61,.36,1) both; }
+.animate-fade-in { animation: fadeIn .25s ease-out both; }
 .animate-fade-up { animation: fadeUp .7s cubic-bezier(.22,.61,.36,1) both; }
 .kenburns { animation: kenBurns 7s ease-out both; }
 .page-enter { animation: pageIn .35s ease-out both; }

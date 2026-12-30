@@ -52,6 +52,23 @@ export async function uploadImage(file: File, bucket = 'site-assets'): Promise<s
   });
 }
 
+export const FONT_SCALE_KEY = 'lfd_font_scale';
+
+/** Text-size preference (85%..125%), applied to the root font size. */
+export function applyFontScale(pct: number) {
+  const clamped = Math.min(125, Math.max(85, Math.round(pct)));
+  document.documentElement.style.fontSize = `${(16 * clamped) / 100}px`;
+  try { localStorage.setItem(FONT_SCALE_KEY, String(clamped)); } catch { /* ignore */ }
+  return clamped;
+}
+
+export function storedFontScale(): number {
+  try {
+    const v = Number(localStorage.getItem(FONT_SCALE_KEY));
+    return v >= 85 && v <= 125 ? v : 100;
+  } catch { return 100; }
+}
+
 /** Point the browser tab favicon at the administrator-uploaded icon, if any. */
 export function applyFavicon(url?: string) {
   if (!url) return;
