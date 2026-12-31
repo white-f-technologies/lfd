@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0C3B57"/><stop offset="0.55" stop-color="#1278B3"/><stop offset="1" stop-color="#2396D4"/></linearGradient>
+<pattern id="dots" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2.4" fill="#ffffff" opacity="0.25"/></pattern>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<circle cx="1080" cy="90" r="280" fill="#ffffff" opacity="0.08"/>
+<circle cx="90" cy="600" r="240" fill="#F58A1F" opacity="0.20"/>
+<rect x="880" y="40" width="300" height="200" fill="url(#dots)"/>
+<rect x="30" y="450" width="260" height="150" fill="url(#dots)"/>
+<circle cx="1050" cy="470" r="90" fill="none" stroke="#F58A1F" stroke-width="12" opacity="0.85"/>
+<circle cx="1050" cy="470" r="38" fill="#F58A1F" opacity="0.9"/>
+<image href="https://hrqxnagxxzmnrglgzasc.supabase.co/storage/v1/object/public/site-assets/1798620834698-zzaksu.png" x="70" y="52" width="150" height="110" preserveAspectRatio="xMidYMid meet"/>
+<text x="72" y="265" font-family="Inter, Arial, sans-serif" font-size="84" font-weight="800" fill="#ffffff">LFD <tspan fill="#7DD3FC">Technologies</tspan></text>
+<text x="74" y="322" font-family="Inter, Arial, sans-serif" font-size="33" font-weight="600" fill="#FDBA74">Technology, Creativity and Digital Solutions</text>
+<text x="74" y="385" font-family="Inter, Arial, sans-serif" font-size="25" fill="#E2E8F0">Software systems, websites, graphics design, printing,</text>
+<text x="74" y="420" font-family="Inter, Arial, sans-serif" font-size="25" fill="#E2E8F0">photography, video lyrics and computer training.</text>
+<rect x="74" y="465" width="520" height="54" rx="27" fill="#F58A1F"/>
+<text x="100" y="500" font-family="Inter, Arial, sans-serif" font-size="23" font-weight="700" fill="#ffffff">Kasese Municipality, Uganda</text>
+<text x="1050" y="580" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="21" font-weight="600" fill="#E0F2FE">0786048979</text>
+<text x="1050" y="608" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="19" fill="#BAE6FD">whiteftechnologies@gmail.com</text>
+</svg>

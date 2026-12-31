@@ -27,6 +27,11 @@ export default function Seo() {
     setMeta('name', 'description', desc);
     setMeta('property', 'og:title', title);
     setMeta('property', 'og:description', desc);
+    setMeta('property', 'og:url', `${window.location.origin}${location.pathname}`);
+    setMeta('name', 'twitter:title', title);
+    setMeta('name', 'twitter:description', desc);
+    const canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonical) canonical.href = `${window.location.origin}${location.pathname}`;
   }, [location.pathname, data.pages, data.settings]);
 
   return null;

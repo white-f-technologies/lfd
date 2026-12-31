@@ -1,0 +1,13 @@
+{
+  "name": "LFD Technologies",
+  "short_name": "LFD Technologies",
+  "description": "Technology, Creativity and Digital Solutions for Your Business. Software, websites, design and IT services from Kasese, Uganda.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0F2A44",
+  "theme_color": "#2396D4",
+  "icons": [
+    { "src": "/favicon.png", "sizes": "any", "type": "image/png", "purpose": "any" },
+    { "src": "/og-image.jpg", "sizes": "1200x630", "type": "image/jpeg", "purpose": "any" }
+  ]
+}
