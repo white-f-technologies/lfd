@@ -4,6 +4,7 @@ import Navbar from './Navbar';
 import Footer from './Footer';
 import WhatsAppFloat from './WhatsAppFloat';
 import CookieBanner from './CookieBanner';
+import AnalyticsTracker from './AnalyticsTracker';
 import Seo from './Seo';
 import { storedFontScale, applyFontScale } from '../../lib/utils';
 
@@ -17,6 +18,7 @@ export default function PublicLayout() {
   return (
     <div className="flex min-h-screen flex-col">
       <Seo />
+      <AnalyticsTracker />
       <Navbar />
       <main className="flex-1">
         <div key={location.pathname} className="page-enter">
