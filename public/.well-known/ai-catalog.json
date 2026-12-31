@@ -1,0 +1,34 @@
+{
+  "version": "1.0",
+  "name": "LFD Technologies",
+  "description": "Multipurpose IT and digital solutions company in Kasese Municipality, Uganda, offering software systems, website design, graphics design, printing, photography, video lyrics, web hosting and computer training.",
+  "url": "https://lfdtech.netlify.app/",
+  "type": "website",
+  "llms_txt": "https://lfdtech.netlify.app/llms.txt",
+  "contact": {
+    "email": "whiteftechnologies@gmail.com",
+    "telephone": "+256786048979",
+    "location": "Kasese Municipality, Uganda"
+  },
+  "resources": [
+    { "name": "Home", "url": "https://lfdtech.netlify.app/", "type": "webpage", "description": "LFD Technologies homepage: hero, featured services, featured projects and contact call to action." },
+    { "name": "About Us", "url": "https://lfdtech.netlify.app/about", "type": "webpage", "description": "Company overview, mission, vision, core values and capabilities." },
+    { "name": "Services", "url": "https://lfdtech.netlify.app/services", "type": "webpage", "description": "Catalogue of IT, software, design and digital services." },
+    { "name": "Graphics Design", "url": "https://lfdtech.netlify.app/services/graphics-design", "type": "service", "description": "Posters, flyers, banners, logos, business cards and branding materials." },
+    { "name": "Website Design", "url": "https://lfdtech.netlify.app/services/website-design", "type": "service", "description": "Modern, responsive and user-friendly websites." },
+    { "name": "Web Hosting", "url": "https://lfdtech.netlify.app/services/web-hosting", "type": "service", "description": "Website hosting and domain-related services." },
+    { "name": "Systems Design and Development", "url": "https://lfdtech.netlify.app/services/systems-design-development", "type": "service", "description": "Custom business, school and POS management systems and other software." },
+    { "name": "Photography", "url": "https://lfdtech.netlify.app/services/photography", "type": "service", "description": "Professional photography services." },
+    { "name": "Stationery Printing and Photocopying", "url": "https://lfdtech.netlify.app/services/stationery-printing-photocopying", "type": "service", "description": "Document printing, photocopying and stationery services." },
+    { "name": "Video Lyrics Creation", "url": "https://lfdtech.netlify.app/services/video-lyrics-creation", "type": "service", "description": "Professional lyric videos and creative video content." },
+    { "name": "IT Remote Consultation", "url": "https://lfdtech.netlify.app/services/it-remote-consultation", "type": "service", "description": "Technical support, troubleshooting, remote assistance and IT consultation." },
+    { "name": "Computer Training", "url": "https://lfdtech.netlify.app/services/computer-training", "type": "service", "description": "Practical computer skills training for beginners and intermediate learners." },
+    { "name": "Portfolio", "url": "https://lfdtech.netlify.app/portfolio", "type": "webpage", "description": "Websites, software systems and digital solutions developed by LFD Technologies." },
+    { "name": "PharmCare Portal", "url": "https://lfdtech.netlify.app/portfolio/pharmcare-portal", "type": "project", "description": "Healthcare technology project.", "external_url": "https://pharmcare-portal.onrender.com/" },
+    { "name": "SmartPOS", "url": "https://lfdtech.netlify.app/portfolio/smartpos", "type": "project", "description": "Point of sale software project.", "external_url": "https://smartpos-1.netlify.app/" },
+    { "name": "Report Engine", "url": "https://lfdtech.netlify.app/portfolio/report-engine", "type": "project", "description": "Academic report generation and school reporting solution.", "external_url": "https://report-engine.unaux.com/" },
+    { "name": "White F Tours & Travel", "url": "https://lfdtech.netlify.app/portfolio/white-f-tours-travel", "type": "project", "description": "Tourism and travel website project.", "external_url": "https://tour-and-travel-theta-one.vercel.app/" },
+    { "name": "Combridge Polytechnic", "url": "https://lfdtech.netlify.app/portfolio/combridge-polytechnic", "type": "project", "description": "Institutional website project for an educational institution.", "external_url": "https://www.combridgepolytechnic.com/" },
+    { "name": "Contact", "url": "https://lfdtech.netlify.app/contact", "type": "webpage", "description": "Contact form, phone, email, WhatsApp and location for enquiries and quotes." }
+  ]
+}

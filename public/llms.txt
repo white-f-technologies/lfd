@@ -1,0 +1,41 @@
+# LFD Technologies
+
+> LFD Technologies is a multipurpose IT and digital solutions company based in Kasese Municipality, Uganda. Tagline: Technology, Creativity and Digital Solutions for Your Business. It delivers practical software systems, websites, creative design and professional IT services that help individuals, businesses and organisations achieve more.
+
+## About
+
+- [About Us](https://lfdtech.netlify.app/about): Company overview, mission, vision, core values and capabilities of LFD Technologies in Kasese Municipality, Uganda.
+
+## Services
+
+- [Graphics Design](https://lfdtech.netlify.app/services/graphics-design): Posters, flyers, banners, logos, business cards and branding materials.
+- [Website Design](https://lfdtech.netlify.app/services/website-design): Modern, responsive and user-friendly websites for businesses, organisations and individuals.
+- [Web Hosting](https://lfdtech.netlify.app/services/web-hosting): Website hosting and domain-related services.
+- [Systems Design and Development](https://lfdtech.netlify.app/services/systems-design-development): Custom business management systems, school management systems, POS systems and other software solutions.
+- [Photography](https://lfdtech.netlify.app/services/photography): Professional photography services.
+- [Stationery Printing and Photocopying](https://lfdtech.netlify.app/services/stationery-printing-photocopying): Document printing, photocopying and stationery services.
+- [Video Lyrics Creation](https://lfdtech.netlify.app/services/video-lyrics-creation): Professional lyric videos and creative video content.
+- [IT Remote Consultation](https://lfdtech.netlify.app/services/it-remote-consultation): Technical support, troubleshooting, remote assistance and IT consultation.
+- [Computer Training](https://lfdtech.netlify.app/services/computer-training): Practical computer skills training for beginners and intermediate learners.
+
+## Portfolio
+
+- [Portfolio](https://lfdtech.netlify.app/portfolio): Websites, software systems and digital solutions developed by LFD Technologies.
+- [PharmCare Portal](https://lfdtech.netlify.app/portfolio/pharmcare-portal): Healthcare technology project. Live at https://pharmcare-portal.onrender.com/
+- [SmartPOS](https://lfdtech.netlify.app/portfolio/smartpos): Point of sale software project. Live at https://smartpos-1.netlify.app/
+- [Report Engine](https://lfdtech.netlify.app/portfolio/report-engine): Academic report generation and school reporting solution. Live at https://report-engine.unaux.com/
+- [White F Tours & Travel](https://lfdtech.netlify.app/portfolio/white-f-tours-travel): Tourism and travel website project. Live at https://tour-and-travel-theta-one.vercel.app/
+- [Combridge Polytechnic](https://lfdtech.netlify.app/portfolio/combridge-polytechnic): Institutional website project for an educational institution. Live at https://www.combridgepolytechnic.com/
+
+## Contact
+
+- [Contact Us](https://lfdtech.netlify.app/contact): Enquiry form, phone, email, WhatsApp and location.
+- Phone: 0786048979
+- WhatsApp: https://wa.me/256786048979
+- Email: whiteftechnologies@gmail.com
+- Location: Kasese Municipality, Uganda
+
+## Optional
+
+- [Services catalogue](https://lfdtech.netlify.app/services): All services offered by LFD Technologies.
+- [Sitemap](https://lfdtech.netlify.app/sitemap.xml): XML sitemap of the public website.

@@ -42,7 +42,7 @@ export function ServiceCard({ service }: { service: Service }) {
         <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600 line-clamp-3">{service.description}</p>
         <div className="mt-5 flex items-center justify-between gap-3">
           <Link to={`/services/${service.slug}`} className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-600 hover:text-brand-700">
-            Learn More <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
+            Learn More<span className="sr-only"> about {service.title}</span> <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
           </Link>
           <Link to={`/contact?service=${encodeURIComponent(service.title)}`} className="text-sm font-semibold text-accent-600 hover:text-accent-700">
             Enquire
@@ -76,7 +76,7 @@ export function ProjectCard({ project }: { project: PortfolioProject }) {
             </a>
           )}
           <Link to={`/portfolio/${project.slug}`} className="btn-outline btn-sm">
-            <Eye className="h-3.5 w-3.5" /> Project Details
+            <Eye className="h-3.5 w-3.5" /> Project Details<span className="sr-only"> for {project.title}</span>
           </Link>
         </div>
       </div>
