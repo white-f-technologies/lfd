@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, X, Phone, Mail, ArrowRight, Search, UserRound, Minus, Plus, Home, Briefcase, FolderKanban, Headset } from 'lucide-react';
+import { Menu, X, Phone, Mail, ArrowRight, Search, Minus, Plus, Home, Briefcase, FolderKanban, Headset } from 'lucide-react';
 import Logo from './Logo';
 import { useCms } from '../../context/CmsContext';
 import { applyFontScale, storedFontScale } from '../../lib/utils';
@@ -187,10 +187,6 @@ export default function Navbar() {
                     {l.label}
                   </NavLink>
                 ))}
-                <Link to="/admin/login" onClick={() => setOpen(false)}
-                  className="flex items-center gap-2.5 rounded-2xl border border-slate-200 bg-white px-5 py-4 text-[16px] font-bold text-navy transition hover:border-brand-300">
-                  <UserRound className="h-5 w-5 text-brand-500" /> Admin Login
-                </Link>
                 <Link to="/contact" onClick={() => setOpen(false)} className="btn-accent block rounded-2xl py-4 text-center text-[16px]">
                   Get a Quote
                 </Link>
