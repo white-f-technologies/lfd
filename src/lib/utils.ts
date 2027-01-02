@@ -15,7 +15,10 @@ export function formatDateTime(iso?: string) {
 }
 
 export function whatsappLink(number: string, message?: string) {
-  const clean = (number || '').replace(/[^0-9]/g, '') || '256700000000';
+  let digits = (number || '').replace(/[^0-9]/g, '');
+  // Normalise local Ugandan numbers: 0786... -> 256786... (wa.me needs intl format)
+  if (digits.startsWith('0') && digits.length === 10) digits = '256' + digits.slice(1);
+  const clean = digits || '256700000000';
   const text = message ? `?text=${encodeURIComponent(message)}` : '';
   return `https://wa.me/${clean}${text}`;
 }
